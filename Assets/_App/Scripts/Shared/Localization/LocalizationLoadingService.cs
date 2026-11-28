@@ -1,18 +1,20 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using UnityEngine.AddressableAssets;
+using DevKit.Utils;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace JustUseMe.Shared.Localization
 {
+    // Singleton + keyed
     public class LocalizationLoadingService : IDisposable
     {
         private ILocaleTableCollection _tableCollection;
         private Locale _locale;
         private AsyncOperationHandle? _currentHandle;
+        private bool _isLoaded = false;
 
         public void Init(ILocaleTableCollection tableCollection)
         {
@@ -39,23 +41,26 @@ namespace JustUseMe.Shared.Localization
 
                 if (handle.IsDone)
                 {
-                    Addressables.ResourceManager.Acquire(handle);
-
-                    foreach (var table in _tableCollection.TableReferences)
-                        LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
-
+                    _isLoaded = true;
                     return;
                 }
 
+                // Release old late loaded tables
                 void OnCompleted(AsyncOperationHandle _)
                 {
                     handle.Completed -= OnCompleted;
 
-                    if (_currentHandle.HasValue && _currentHandle.Value.Equals(handle) &&
-                        _currentHandle.Value.IsValid() && handle.IsValid())
+                    if (_currentHandle.HasValue &&
+                        _currentHandle.Value.Equals(handle) &&
+                        _currentHandle.Value.IsValid() &&
+                        handle.IsValid())
                     {
-                        Addressables.ResourceManager.Acquire(_currentHandle.Value);
+                        _isLoaded = true;
+                        return;
                     }
+
+                    if (_isLoaded == true && _locale == loadingLocale)
+                        return;
 
                     foreach (var table in _tableCollection.TableReferences)
                         LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
@@ -70,17 +75,19 @@ namespace JustUseMe.Shared.Localization
                 throw;
             }
         }
-        
+
 
         private void ReleaseTables()
         {
-            if (_currentHandle.HasValue && _currentHandle.Value.IsValid() && _currentHandle.Value.IsDone)
-                _currentHandle.Value.Release();
-
             _currentHandle = null;
 
-            // foreach (var table in _tableCollection.TableReferences)
-            //     LocalizationSettings.StringDatabase.ReleaseTable(table, _locale);
+            if (_isLoaded)
+            {
+                foreach (var table in _tableCollection.TableReferences)
+                    LocalizationSettings.StringDatabase.ReleaseTable(table, _locale);
+
+                _isLoaded = false;
+            }
         }
 
         private void ReloadTables(Locale _)

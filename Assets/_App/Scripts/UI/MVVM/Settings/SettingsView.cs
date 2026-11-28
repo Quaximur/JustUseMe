@@ -10,6 +10,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Reflex.Attributes;
 using DevKit.Locator;
+using JustUseMe.Shared.Localization;
 
 namespace JustUseMe.UI.MVVM
 {
@@ -24,14 +25,18 @@ namespace JustUseMe.UI.MVVM
 
         [Space(4)]
         [SerializeField] private SettingControlFactory _controlFactory;
-        
+
         [Header("SFX"), Space(4)]
         [SerializeField] private SfxData _buttonClickSfx;
         [SerializeField] private SfxData _resetClickSfx;
         [SerializeField] private SfxData _closeClickSfx;
-        
+
         [Header("PopUp"), Space(4)]
         [SerializeField] private ConfirmationSetup _confirmSetup;
+
+        [Header("Localization"), Space(4)]
+        [SerializeField] private string _applyButtonLid = "apply_btn";
+        [SerializeField] private string _cancelButtonLid = "cancel_btn";
 
         private Button _applyButton;
         private Button _cancelChangesButton;
@@ -40,8 +45,9 @@ namespace JustUseMe.UI.MVVM
         private VisualElement _controlInfoContainer;
         private readonly Dictionary<SettingsSectionViewModel, TabEntry> _sectionsMap = new();
         private CompositeDisposable _disposables;
-        
+
         private IAudioPlayer _audioPlayer;
+        private ILocalizer _localizer;
 
         protected override void OnInit()
         {
@@ -59,15 +65,19 @@ namespace JustUseMe.UI.MVVM
             _controlFactory.Init(_sectionsContainer, _tabButtonsContainer, _controlInfoContainer);
 
             _audioPlayer = ServiceLocator.Current.Get<IAudioPlayer>();
+            _localizer = ServiceLocator.Current.Get<ILocalizer>();
+
+            _localizer.Localize(_applyButton, Constants.SHARED_TABLE, _applyButtonLid);
+            _localizer.Localize(_cancelChangesButton, Constants.SHARED_TABLE, _cancelButtonLid);
         }
 
         protected override void OnBind(SettingsViewModel viewModel)
         {
             base.OnBind(viewModel);
-            
+
             _disposables = new CompositeDisposable();
             _sectionsMap.Clear();
-            
+
             viewModel.SetConfirmation(_confirmSetup);
 
             viewModel.OnSettingsDataChanged.Where(x => x != null)
@@ -198,7 +208,7 @@ namespace JustUseMe.UI.MVVM
                 ViewModel.SelectSection(sectionViewModel);
             };
         }
-        
+
         private void ApplyChanges(ClickEvent _)
         {
             PlayButtonSfx();
@@ -210,31 +220,31 @@ namespace JustUseMe.UI.MVVM
             PlayResetSfx();
             ViewModel.CancelUnappliedChanges();
         }
-        
+
         protected override void OnCloseClicked(ClickEvent _)
         {
             PlayCloseSfx();
             base.OnCloseClicked(_);
         }
-        
+
         private void PlayButtonSfx()
         {
             if (_buttonClickSfx.IsValid)
                 _audioPlayer.GetSfxBuilder().Play(_buttonClickSfx);
         }
-        
+
         private void PlayCloseSfx()
         {
             if (_closeClickSfx.IsValid)
                 _audioPlayer.GetSfxBuilder().Play(_closeClickSfx);
         }
-        
+
         private void PlayResetSfx()
         {
             if (_resetClickSfx.IsValid)
                 _audioPlayer.GetSfxBuilder().Play(_resetClickSfx);
         }
-        
+
         public override void Dispose()
         {
             Disposes.ClearDispose(ref _disposables);

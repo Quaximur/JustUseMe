@@ -68,6 +68,7 @@ MonoBehaviour:
     _dropdownBarAsset: {fileID: 9197481963319205126, guid: cc934e3d2ffcc634a910e2af88bc8d9a, type: 3}
   _buttonClickSfx:
     <AudioClip>k__BackingField: {fileID: 0}
+    <IsFrequent>k__BackingField: 0
     <IsLoop>k__BackingField: 0
     <VolumeScale>k__BackingField: 1
     <SpacialBlend>k__BackingField: 1
@@ -82,6 +83,7 @@ MonoBehaviour:
     <IsSingleton>k__BackingField: 1
   _resetClickSfx:
     <AudioClip>k__BackingField: {fileID: 0}
+    <IsFrequent>k__BackingField: 0
     <IsLoop>k__BackingField: 0
     <VolumeScale>k__BackingField: 1
     <SpacialBlend>k__BackingField: 1
@@ -96,6 +98,7 @@ MonoBehaviour:
     <IsSingleton>k__BackingField: 1
   _closeClickSfx:
     <AudioClip>k__BackingField: {fileID: 0}
+    <IsFrequent>k__BackingField: 0
     <IsLoop>k__BackingField: 0
     <VolumeScale>k__BackingField: 1
     <SpacialBlend>k__BackingField: 1
@@ -113,3 +116,5 @@ MonoBehaviour:
     MessageLid: settings_save_confirm_message
     ConfirmTextLid: confirm_btn
     CancelTextLid: cancel_btn
+  _applyButtonLid: apply_btn
+  _cancelButtonLid: cancel_btn
