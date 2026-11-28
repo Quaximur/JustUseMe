@@ -46,21 +46,25 @@ namespace JustUseMe.Shared.Localization
                     return;
                 }
 
-
-                handle.Completed += (x) =>
+                void OnCompleted(AsyncOperationHandle x)
                 {
                     if (x.IsValid())
                     {
                         Addressables.ResourceManager.Acquire(handle);
                         foreach (var table in _tableCollection.TableReferences)
                             LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
+
                     }
                     else if (loadingLocale != _locale)
                     {
                         foreach (var table in _tableCollection.TableReferences)
                             LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
                     }
-                };
+
+                    handle.Completed -= OnCompleted;
+                }
+                
+                handle.Completed += OnCompleted;
 
                 await handle.ToUniTask(cancellationToken: token);
             }
