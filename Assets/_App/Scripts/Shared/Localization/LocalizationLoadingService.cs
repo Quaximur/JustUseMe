@@ -40,30 +40,27 @@ namespace JustUseMe.Shared.Localization
                 if (handle.IsDone)
                 {
                     Addressables.ResourceManager.Acquire(handle);
+
                     foreach (var table in _tableCollection.TableReferences)
                         LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
 
                     return;
                 }
 
-                void OnCompleted(AsyncOperationHandle x)
+                void OnCompleted(AsyncOperationHandle _)
                 {
-                    if (x.IsValid())
-                    {
-                        Addressables.ResourceManager.Acquire(handle);
-                        foreach (var table in _tableCollection.TableReferences)
-                            LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
-
-                    }
-                    else if (loadingLocale != _locale)
-                    {
-                        foreach (var table in _tableCollection.TableReferences)
-                            LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
-                    }
-
                     handle.Completed -= OnCompleted;
+
+                    if (_currentHandle.HasValue && _currentHandle.Value.Equals(handle) &&
+                        _currentHandle.Value.IsValid() && handle.IsValid())
+                    {
+                        Addressables.ResourceManager.Acquire(_currentHandle.Value);
+                    }
+
+                    foreach (var table in _tableCollection.TableReferences)
+                        LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
                 }
-                
+
                 handle.Completed += OnCompleted;
 
                 await handle.ToUniTask(cancellationToken: token);
@@ -73,16 +70,17 @@ namespace JustUseMe.Shared.Localization
                 throw;
             }
         }
+        
 
         private void ReleaseTables()
         {
-            if (_currentHandle.HasValue && _currentHandle.Value.IsValid())
+            if (_currentHandle.HasValue && _currentHandle.Value.IsValid() && _currentHandle.Value.IsDone)
                 _currentHandle.Value.Release();
 
             _currentHandle = null;
 
-            foreach (var table in _tableCollection.TableReferences)
-                LocalizationSettings.StringDatabase.ReleaseTable(table, _locale);
+            // foreach (var table in _tableCollection.TableReferences)
+            //     LocalizationSettings.StringDatabase.ReleaseTable(table, _locale);
         }
 
         private void ReloadTables(Locale _)

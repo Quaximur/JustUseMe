@@ -36,7 +36,7 @@ namespace JustUseMe.Infrastructure
                     await LoadGameplay(immediateLoading: true);
                     break;
                 default:
-                    FLogger.LogWarning<SceneLoader>("Unhandled scene enter context");
+                    FLogger.LogWarning<SceneLoader>("Unhandled scene enter context: " + currentScene);
                     _loadingScreen.Hide();
                     break;
             }
