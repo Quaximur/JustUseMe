@@ -33,8 +33,6 @@ namespace JustUseMe.Infrastructure
                 FLogger.Log<EntryPoint>("Additional Root registrations");
             };
 
-            UnityInjector.InitRootContainer();
-
             RunAsync().Forget();
 
             return;
@@ -42,6 +40,8 @@ namespace JustUseMe.Infrastructure
             async UniTaskVoid RunAsync()
             {
                 await LocalizationSettings.InitializationOperation;
+
+                UnityInjector.InitRootContainer();
 
                 var localizationLoader = Container.RootContainer.Resolve<RootLocalizationLoaderKey>().Value;
                 localizationLoader.Init();

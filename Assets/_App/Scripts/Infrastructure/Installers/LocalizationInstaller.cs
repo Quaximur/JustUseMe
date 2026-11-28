@@ -25,12 +25,14 @@ namespace JustUseMe.Infrastructure.Installers
 
         public override async UniTask OnInitialize(CancellationToken token = default)
         {
+            token.ThrowIfCancellationRequested();
+
             var localozationLoaderKey = (SerializedLocalizationRef)Container.Resolve(_localizationKey.RegistrationType);
             var localozationLoader = localozationLoaderKey.Value;
             localozationLoader.Init();
             localozationLoader.AddTo(this);
 
-            await localozationLoader.LoadTablesAsync();
+            await localozationLoader.LoadTablesAsync(token);
         }
     }
 }

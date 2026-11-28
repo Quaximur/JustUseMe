@@ -1,8 +1,10 @@
 using System;
+using System.Threading;
 using Cysharp.Threading.Tasks;
-using R3;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace JustUseMe.Shared.Localization
 {
@@ -10,51 +12,85 @@ namespace JustUseMe.Shared.Localization
     {
         private ILocaleTableCollection _tableCollection;
         private Locale _locale;
-        
+        private AsyncOperationHandle? _currentHandle;
+
         public void Init(ILocaleTableCollection tableCollection)
         {
-            _tableCollection =  tableCollection;
-            LocalizationSettings.SelectedLocaleChanged += UnloadTables;
+            _tableCollection = tableCollection;
+            LocalizationSettings.SelectedLocaleChanged += ReloadTables;
         }
 
-        public async UniTask LoadTables()
+        public async UniTask LoadTables(CancellationToken token = default)
         {
+            token.ThrowIfCancellationRequested();
+
+            if (_currentHandle.HasValue)
+                return;
+
             _locale = LocalizationSettings.SelectedLocale;
-            await LocalizationSettings.StringDatabase.PreloadTables(_tableCollection.TableReferences,
-                _locale);
+            var loadingLocale = _locale;
+
+            try
+            {
+                var handle = LocalizationSettings.StringDatabase.PreloadTables(_tableCollection.TableReferences,
+                    _locale);
+
+                _currentHandle = handle;
+
+                if (handle.IsDone)
+                {
+                    Addressables.ResourceManager.Acquire(handle);
+                    foreach (var table in _tableCollection.TableReferences)
+                        LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
+
+                    return;
+                }
+
+
+                handle.Completed += (x) =>
+                {
+                    if (x.IsValid())
+                    {
+                        Addressables.ResourceManager.Acquire(handle);
+                        foreach (var table in _tableCollection.TableReferences)
+                            LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
+                    }
+                    else if (loadingLocale != _locale)
+                    {
+                        foreach (var table in _tableCollection.TableReferences)
+                            LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
+                    }
+                };
+
+                await handle.ToUniTask(cancellationToken: token);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
         }
 
-        public Observable<Unit> LoadTablesObservable()
+        private void ReleaseTables()
         {
-            _locale = LocalizationSettings.SelectedLocale;
-            var handle = LocalizationSettings.StringDatabase.PreloadTables(_tableCollection.TableReferences,
-                _locale);
+            if (_currentHandle.HasValue && _currentHandle.Value.IsValid())
+                _currentHandle.Value.Release();
 
-            if (handle.IsDone)
-                return Observable.ReturnUnit();
+            _currentHandle = null;
 
-            var completeSignal = new Subject<Unit>();
-            handle.Completed += _ => completeSignal.OnNext(Unit.Default);
-
-            return completeSignal;
-        }
-
-        private void Release()
-        {
             foreach (var table in _tableCollection.TableReferences)
                 LocalizationSettings.StringDatabase.ReleaseTable(table, _locale);
         }
 
-        private void UnloadTables(Locale _)
+        private void ReloadTables(Locale _)
         {
-            Release();
+            ReleaseTables();
             LoadTables().Forget();
         }
 
         public void Dispose()
         {
-            LocalizationSettings.SelectedLocaleChanged -= UnloadTables;
-            Release();
+            LocalizationSettings.SelectedLocaleChanged -= ReloadTables;
+            ReleaseTables();
         }
     }
 }

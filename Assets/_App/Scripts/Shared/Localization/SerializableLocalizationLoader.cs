@@ -1,8 +1,8 @@
 // https://github.com/workavast/Blame-Game 2025 Rodion
 
 using System;
+using System.Threading;
 using Cysharp.Threading.Tasks;
-using R3;
 using UnityEngine;
 
 namespace JustUseMe.Shared.Localization
@@ -20,14 +20,9 @@ namespace JustUseMe.Shared.Localization
             _localizationLoadingService.Init(_tableCollectionSO);
         }
 
-        public UniTask LoadTablesAsync()
+        public UniTask LoadTablesAsync(CancellationToken token = default)
         {
-            return _localizationLoadingService.LoadTables();
-        }
-
-        public Observable<Unit> LoadTablesObservable()
-        {
-            return _localizationLoadingService.LoadTablesObservable();
+            return _localizationLoadingService.LoadTables(token);
         }
 
         public void Dispose()

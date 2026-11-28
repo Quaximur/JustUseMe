@@ -7,6 +7,9 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using JustUseMe.Shared.Localization;
 using JustUseMe.Shared;
+using DevKit.Utils;
+using Cysharp.Threading.Tasks;
+using System.Threading;
 
 namespace JustUseMe.UI.MVVM
 {
@@ -17,11 +20,18 @@ namespace JustUseMe.UI.MVVM
         }
     }
 
+    /// <summary>
+    /// Transient binder for SettingsView and SettingsViewModel. 
+    /// It handles the loading of settings data and localization tables, 
+    /// ensuring that the view model is properly initialized with the 
+    /// necessary data once both are available. 
+    /// </summary>
     public class SettingsBinder : SimpleAttachBinder<SettingsView, SettingsViewModel>
     {
         private readonly SettingsModel _settingsModel;
         private readonly ILocalizationLoader _settingsLocaleLoader;
         private AsyncOperationHandle? _settingsDataHandle;
+        private CancellationTokenSource _localeCts;
 
         public SettingsBinder(SettingsModel settingsModel,
             Func<SettingsViewModel> viewModelFactory,
@@ -56,14 +66,27 @@ namespace JustUseMe.UI.MVVM
                 }
             };
 
-            _settingsLocaleLoader.Init();
-            var localeObservable = _settingsLocaleLoader.LoadTablesObservable();
-            localeObservable.Take(1).Subscribe(_ =>
+            Disposes.ResetCts(ref _localeCts);
+            UniTask.Create(async () =>
             {
-                isLocaleLoaded = true;
-                if (settingsData != null)
-                    viewModel.SetSettingsData(settingsData);
-            });
+                _settingsLocaleLoader.Init();
+                try
+                {
+                    await _settingsLocaleLoader.LoadTablesAsync(_localeCts.Token);
+
+                    isLocaleLoaded = true;
+                    if (settingsData != null)
+                        viewModel.SetSettingsData(settingsData);
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                finally
+                {
+                    Disposes.ClearCts(ref _localeCts);
+                }
+            }).Forget();
 
             return viewModel;
         }
@@ -71,7 +94,12 @@ namespace JustUseMe.UI.MVVM
         protected override void DisposeInstances()
         {
             _settingsDataHandle?.Release();
+            _settingsDataHandle = null;
+
+            Disposes.ClearCts(ref _localeCts);
+
             _settingsLocaleLoader.Dispose();
+
             base.DisposeInstances();
         }
     }
