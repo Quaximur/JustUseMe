@@ -18,6 +18,8 @@ namespace JustUseMe.Infrastructure.Installers
 
         public override UniTask OnInitialize(CancellationToken token = default)
         {
+            token.ThrowIfCancellationRequested();
+            
             var mainMenuBinder = Container.Resolve<IViewBinder<MainMenuViewModel>>();
             mainMenuBinder.Open();
 
