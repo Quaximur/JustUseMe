@@ -7,6 +7,7 @@ using Reflex.Core;
 using JustUseMe.Data.Settings;
 using JustUseMe.Infrastructure.Saves;
 using JustUseMe.Infrastructure.SettingsAppliers;
+using JustUseMe.Infrastructure.TypedKeys;
 using JustUseMe.SaveState;
 using JustUseMe.Shared.Localization;
 using JustUseMe.UI.MVVM;
@@ -22,8 +23,10 @@ namespace JustUseMe.Infrastructure.Installers
     {
         [Header("Root")]
         [SerializeField] private RootUIBinder _rootUIBinderPrefab;
+        [SerializeField] private SerializableLocalizationLoader _rootLocalizationLoader;
 
         [Space(4), Header("Settings")]
+        [SerializeField] private SerializableLocalizationLoader _settingsLocalizationLoader;
         [SerializeField] private SettingsView _settingsViewPrefab;
         [SerializeField] private ConfirmPopUpView _confirmPopUpPrefab;
 
@@ -44,6 +47,9 @@ namespace JustUseMe.Infrastructure.Installers
             RegisterSaves(builder);
             RegisterUI(builder);
             RegisterAudio(builder);
+
+            builder.RegisterValue(new RootLocalizationLoaderKey(_rootLocalizationLoader));
+            builder.RegisterValue(new SettingsLocalizationLoaderKey(_settingsLocalizationLoader));
 
             builder.OnContainerBuilt += OnBuilt;
         }

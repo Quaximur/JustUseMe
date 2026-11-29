@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using DevKit.Utils;
 using Reflex.Core;
 using Reflex.Injectors;
+using JustUseMe.Infrastructure.TypedKeys;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
@@ -42,7 +43,13 @@ namespace JustUseMe.Infrastructure
 
                 UnityInjector.InitRootContainer();
 
+                var localizationLoader = Container.RootContainer.Resolve<RootLocalizationLoaderKey>().Value;
+                localizationLoader.Init();
+
+                await localizationLoader.LoadTablesAsync();
+
                 var sceneLoader = new SceneLoader(loadingScreen);
+
                 await sceneLoader.LoadStartScene();
             }
         }
