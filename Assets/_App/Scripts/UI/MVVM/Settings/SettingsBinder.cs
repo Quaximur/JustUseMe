@@ -63,6 +63,13 @@ namespace JustUseMe.UI.MVVM
             {
                 if (handle.Status == AsyncOperationStatus.Succeeded)
                 {
+                    if (!_settingsDataHandle.HasValue ||
+                        !_settingsDataHandle.Value.Equals(handle) ||
+                        handle.Status != AsyncOperationStatus.Succeeded)
+                    {
+                        return;
+                    }
+
                     settingsData = handle.Result;
                     if (isLocaleLoaded)
                         viewModel.SetSettingsData(settingsData);
@@ -73,7 +80,7 @@ namespace JustUseMe.UI.MVVM
             UniTask.Create(async () =>
             {
                 _settingsLocaleLoader.Init(_coordinator);
-                
+
                 try
                 {
                     await _settingsLocaleLoader.LoadTablesAsync(_localeCts.Token);
