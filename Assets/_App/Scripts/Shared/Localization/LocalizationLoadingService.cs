@@ -72,6 +72,7 @@ namespace JustUseMe.Shared.Localization
             }
             catch (OperationCanceledException)
             {
+                FLogger.LogError<LocalizationLoadingService>($"{nameof(LoadTables)} has been cancelled");
                 throw;
             }
         }
