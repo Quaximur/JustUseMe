@@ -27,6 +27,13 @@ namespace JustUseMe.Shared.Localization
                 _tablesAcquiringMap[tableTuple] = 1;
             }
 
+            if (LocalizationSettings.StringDatabase.IsTableLoaded(tableReference, locale))
+            {
+                FLogger.LogGood($"{tableReference.TableCollectionName} {locale.Identifier.Code} is already loaded");
+                _activeTables.Add(tableTuple);
+                return;
+            }
+
             var handle = LocalizationSettings.StringDatabase.PreloadTables(tableReference, locale);
             handle.Completed += OnCompleted;
 
