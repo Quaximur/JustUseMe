@@ -38,6 +38,13 @@ namespace JustUseMe.Infrastructure.Installers
 
         public void InstallBindings(ContainerBuilder builder)
         {
+            Application.quitting += OnProjectDispose;
+            void OnProjectDispose()
+            {
+                Application.quitting -= OnProjectDispose;
+                Dispose();
+            }
+
             _rootUIBinder = Instantiate(_rootUIBinderPrefab);
             DontDestroyOnLoad(_rootUIBinder);
 
@@ -49,6 +56,8 @@ namespace JustUseMe.Infrastructure.Installers
             RegisterAudio(builder);
 
             builder.RegisterValue(new RootLocalizationLoaderKey(_rootLocalizationLoader));
+            _disposables.Add(_rootLocalizationLoader);
+
             builder.RegisterValue(new SettingsLocalizationLoaderKey(_settingsLocalizationLoader));
 
             builder.OnContainerBuilt += OnBuilt;
@@ -162,11 +171,6 @@ namespace JustUseMe.Infrastructure.Installers
             var appSettingsApplier = new AppSettingsApplier();
             appSettingsApplier.BindSettings(appSettingsModel)
                 .AddTo(ref _disposables);
-        }
-
-        private void OnDestroy()
-        {
-            Dispose();
         }
 
         public void Dispose()
