@@ -1,5 +1,4 @@
 using R3;
-using JustUseMe.Data;
 
 namespace JustUseMe.Data.Settings
 {
