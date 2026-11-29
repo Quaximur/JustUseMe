@@ -28,7 +28,7 @@ git remote remove origin
 ## 🎮 Features & Implementation
 
 ### **Core**
-- **Modular Bootstrap**: Application startup built from independent modules.
+- **Modular Bootstrap**: Application startup built from independent modules. (Take a look at https://github.com/vavilichev/mBuilding)
 - **Scene Management**: Structured scene loading and game flow.
 - **Game Services**: Settings, audio, localization and other common game systems.
 
@@ -42,3 +42,5 @@ git remote remove origin
 - Common game features implementation.
 - Clean reusable code.
 - Common helpers and extensions for everyday Unity development.
+<img width="417" height="562" alt="project assemblies scheme" src="https://github.com/user-attachments/assets/47d4fa26-82ec-4499-ac94-894bfc7a6a14" />
+
