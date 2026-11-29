@@ -6,7 +6,7 @@ namespace JustUseMe.Shared.Localization
 {
     public interface ILocalizationLoader : IDisposable
     {
-        public void Init();
+        public void Init(ILocalizationCoordinator coordinator);
         public UniTask LoadTablesAsync(CancellationToken token = default);
     }
 }

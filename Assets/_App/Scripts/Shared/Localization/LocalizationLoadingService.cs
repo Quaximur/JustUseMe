@@ -4,80 +4,46 @@ using Cysharp.Threading.Tasks;
 using DevKit.Utils;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace JustUseMe.Shared.Localization
 {
     /// <summary>
-    /// Loads and unloads table collections. <br/>
-    /// CAUTION: Prevent tables from intersections in different instances, 
-    /// because it can lead to unwanted releasing of tables. <br/>
-    /// TIP: use in keyed Singletons. <br/>
+    /// Loads and unloads table collections.
     /// </summary>
     public class LocalizationLoadingService : IDisposable
     {
+        private ILocalizationCoordinator _coordinator;
         private ILocaleTableCollection _tableCollection;
-        private Locale _locale;
-        private AsyncOperationHandle? _currentHandle;
-        private bool _isLoaded = false;
 
-        public void Init(ILocaleTableCollection tableCollection)
+        private Locale _locale;
+
+        public void Init(ILocalizationCoordinator coordinator, ILocaleTableCollection tableCollection)
         {
+            _coordinator = coordinator;
             _tableCollection = tableCollection;
             LocalizationSettings.SelectedLocaleChanged += ReloadTables;
         }
 
-        public async UniTask LoadTables(CancellationToken token = default)
+        public async UniTask LoadTablesAsync(CancellationToken token = default)
         {
             token.ThrowIfCancellationRequested();
-
-            if (_currentHandle.HasValue)
-                return;
 
             _locale = LocalizationSettings.SelectedLocale;
             var loadingLocale = _locale;
 
             try
             {
-                var handle = LocalizationSettings.StringDatabase.PreloadTables(_tableCollection.TableReferences,
-                    _locale);
+                var count = _tableCollection.TableReferences.Count;
+                var loadings = new UniTask[count];
 
-                _currentHandle = handle;
+                for (var i = 0; i < count; i++)
+                    loadings[i] = _coordinator.AcquireTableAsync(_tableCollection.TableReferences[i], loadingLocale);
 
-                if (handle.IsDone)
-                {
-                    _isLoaded = true;
-                    return;
-                }
-
-                // Release old late loaded tables
-                void OnCompleted(AsyncOperationHandle _)
-                {
-                    handle.Completed -= OnCompleted;
-
-                    if (_currentHandle.HasValue &&
-                        _currentHandle.Value.Equals(handle) &&
-                        _currentHandle.Value.IsValid() &&
-                        handle.IsValid())
-                    {
-                        _isLoaded = true;
-                        return;
-                    }
-
-                    if (_isLoaded == true && _locale == loadingLocale)
-                        return;
-
-                    foreach (var table in _tableCollection.TableReferences)
-                        LocalizationSettings.StringDatabase.ReleaseTable(table, loadingLocale);
-                }
-
-                handle.Completed += OnCompleted;
-
-                await handle.ToUniTask(cancellationToken: token);
+                await UniTask.WhenAll(loadings).AttachExternalCancellation(token);
             }
             catch (OperationCanceledException)
             {
-                FLogger.LogError<LocalizationLoadingService>($"{nameof(LoadTables)} has been cancelled");
+                FLogger.LogError<LocalizationLoadingService>($"{nameof(LoadTablesAsync)} has been cancelled");
                 throw;
             }
         }
@@ -85,21 +51,14 @@ namespace JustUseMe.Shared.Localization
 
         private void ReleaseTables()
         {
-            _currentHandle = null;
-
-            if (_isLoaded)
-            {
-                foreach (var table in _tableCollection.TableReferences)
-                    LocalizationSettings.StringDatabase.ReleaseTable(table, _locale);
-
-                _isLoaded = false;
-            }
+            foreach (var tableReference in _tableCollection.TableReferences)
+                _coordinator.ReleaseTable(tableReference, _locale);
         }
 
         private void ReloadTables(Locale _)
         {
             ReleaseTables();
-            LoadTables().Forget();
+            LoadTablesAsync().Forget();
         }
 
         public void Dispose()

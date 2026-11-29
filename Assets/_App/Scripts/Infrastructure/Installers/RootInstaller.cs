@@ -40,9 +40,7 @@ namespace JustUseMe.Infrastructure.Installers
 
             builder.RegisterValue(_rootUIBinder, new Type[] { typeof(IRootUIBinder) });
 
-            var localizer = new UnityLocalizer();
-            ServiceLocator.Current.Register<ILocalizer>(localizer);
-
+            RegisterLocalization(builder);
             RegisterSaves(builder);
             RegisterUI(builder);
             RegisterAudio(builder);
@@ -59,6 +57,15 @@ namespace JustUseMe.Infrastructure.Installers
             }
 
             InitSettings(container);
+        }
+
+        private void RegisterLocalization(ContainerBuilder builder)
+        {
+            var localizer = new UnityLocalizer();
+            ServiceLocator.Current.Register<ILocalizer>(localizer);
+
+            builder.RegisterType(typeof(LocalizationCoordinator), new Type[] { typeof(ILocalizationCoordinator) },
+                Lifetime.Singleton, Resolution.Lazy);
         }
 
         private void RegisterSaves(ContainerBuilder builder)

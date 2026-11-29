@@ -14,15 +14,15 @@ namespace JustUseMe.Shared.Localization
 
         private LocalizationLoadingService _localizationLoadingService;
         
-        public void Init()
+        public void Init(ILocalizationCoordinator coordinator)
         {
             _localizationLoadingService = new LocalizationLoadingService();
-            _localizationLoadingService.Init(_tableCollectionSO);
+            _localizationLoadingService.Init(coordinator, _tableCollectionSO);
         }
 
         public UniTask LoadTablesAsync(CancellationToken token = default)
         {
-            return _localizationLoadingService.LoadTables(token);
+            return _localizationLoadingService.LoadTablesAsync(token);
         }
 
         public void Dispose()
