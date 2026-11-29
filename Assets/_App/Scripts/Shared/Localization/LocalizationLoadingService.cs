@@ -8,7 +8,12 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace JustUseMe.Shared.Localization
 {
-    // Singleton + keyed
+    /// <summary>
+    /// Loads and unloads table collections. <br/>
+    /// CAUTION: Prevent tables from intersections in different instances, 
+    /// because it can lead to unwanted releasing of tables. <br/>
+    /// TIP: use in keyed Singletons. <br/>
+    /// </summary>
     public class LocalizationLoadingService : IDisposable
     {
         private ILocaleTableCollection _tableCollection;
