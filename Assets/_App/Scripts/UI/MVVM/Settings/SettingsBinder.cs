@@ -5,21 +5,10 @@ using JustUseMe.Data.Settings;
 using R3;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using JustUseMe.Shared.Localization;
 using JustUseMe.Shared;
-using DevKit.Utils;
-using Cysharp.Threading.Tasks;
-using System.Threading;
 
 namespace JustUseMe.UI.MVVM
 {
-    public class SettingsLocalizationLoaderKey : TypedKey<ILocalizationLoader>
-    {
-        public SettingsLocalizationLoaderKey(ILocalizationLoader value) : base(value)
-        {
-        }
-    }
-
     /// <summary>
     /// Transient binder for SettingsView and SettingsViewModel. 
     /// It handles the loading of settings data and localization tables, 
@@ -29,19 +18,15 @@ namespace JustUseMe.UI.MVVM
     public class SettingsBinder : SimpleAttachBinder<SettingsView, SettingsViewModel>
     {
         private readonly SettingsModel _settingsModel;
-        private readonly ILocalizationLoader _settingsLocaleLoader;
         private AsyncOperationHandle? _settingsDataHandle;
-        private CancellationTokenSource _localeCts;
 
         public SettingsBinder(SettingsModel settingsModel,
             Func<SettingsViewModel> viewModelFactory,
             IRootUIBinder rootUIBinder,
-            Func<SettingsView> viewFactory,
-            SettingsLocalizationLoaderKey settingsLocaleLoaderKey) :
+            Func<SettingsView> viewFactory) :
                 base(viewModelFactory, rootUIBinder, viewFactory)
         {
             _settingsModel = settingsModel;
-            _settingsLocaleLoader = settingsLocaleLoaderKey.Value;
         }
 
         protected override SettingsViewModel GetViewModel()
@@ -53,52 +38,29 @@ namespace JustUseMe.UI.MVVM
             var settingsDataHandle = Addressables.LoadAssetAsync<SettingsDataSO>(Constants.SETTINGS_DATA_PATH);
             _settingsDataHandle = settingsDataHandle;
 
-            var isLocaleLoaded = false;
-            ISettingsData settingsData = null;
+            settingsDataHandle.Completed += OnCompleted;
 
-            settingsDataHandle.Completed += (handle) =>
+            return viewModel;
+
+            void OnCompleted(AsyncOperationHandle<SettingsDataSO> handle)
             {
-                if (handle.Status == AsyncOperationStatus.Succeeded)
-                {
-                    settingsData = handle.Result;
-                    if (isLocaleLoaded)
-                        viewModel.SetSettingsData(settingsData);
-                }
-            };
-
-            Disposes.ResetCts(ref _localeCts);
-            UniTask.Create(async () =>
-            {
-                _settingsLocaleLoader.Init();
-                try
-                {
-                    await _settingsLocaleLoader.LoadTablesAsync(_localeCts.Token);
-
-                    isLocaleLoaded = true;
-                    if (settingsData != null)
-                        viewModel.SetSettingsData(settingsData);
-                }
-                catch (OperationCanceledException)
+                if (!_settingsDataHandle.HasValue ||
+                    !_settingsDataHandle.Value.Equals(handle) ||
+                    handle.Status != AsyncOperationStatus.Succeeded)
                 {
                     return;
                 }
-                finally
-                {
-                    Disposes.ClearCts(ref _localeCts);
-                }
-            }).Forget();
 
-            return viewModel;
+                var settingsData = handle.Result;
+                if (settingsData != null)
+                    viewModel.SetSettingsData(settingsData);
+            }
         }
 
         protected override void DisposeInstances()
         {
             _settingsDataHandle?.Release();
             _settingsDataHandle = null;
-
-            Disposes.ClearCts(ref _localeCts);
-
-            _settingsLocaleLoader.Dispose();
 
             base.DisposeInstances();
         }
