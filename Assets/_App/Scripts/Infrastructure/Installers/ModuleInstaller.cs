@@ -28,7 +28,7 @@ namespace JustUseMe.Infrastructure.Installers
             Container = container;
 
             var waitQueue = container.Resolve<BootstrapWaitQueueKey>().Value;
-            waitQueue.Add(OnInitialize);
+            waitQueue.Enqueue(OnInitialize);
         }
 
         private void OnDestroy()
