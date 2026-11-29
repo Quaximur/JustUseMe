@@ -65,6 +65,16 @@ namespace JustUseMe.Infrastructure.Installers
             InitSettings(container);
         }
 
+        /// <summary>
+        /// By default in Unity 6000.3 we have to preload all tables marked as Preload.
+        /// That means that tables will be loaded with default locale even if we have 
+        /// a different language selected in our game settings (from save file). 
+        /// We don`t want to load redundant locale at startup.
+        /// So we don`t mark any table as Preload and load them manually 
+        /// with selected locale through <see cref="ILocalizationCoordinator"/>.
+        /// In Unity 6.7 this problem is solved with Localization Defer Initialization.
+        /// </summary>
+        /// <param name="builder"></param>
         private void RegisterLocalization(ContainerBuilder builder)
         {
             var localizer = new UnityLocalizer();

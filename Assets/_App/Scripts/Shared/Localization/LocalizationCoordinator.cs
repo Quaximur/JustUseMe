@@ -8,7 +8,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace JustUseMe.Shared.Localization
 {
-    public class LocalizationCoordinator
+    public class LocalizationCoordinator : ILocalizationCoordinator
     {
         private readonly Dictionary<(TableReference, Locale), int> _tablesAcquiringMap = new();
         private readonly HashSet<(TableReference, Locale)> _activeTables = new();

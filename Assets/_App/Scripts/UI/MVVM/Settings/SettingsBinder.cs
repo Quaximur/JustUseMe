@@ -2,7 +2,6 @@ using System;
 using DevKit.UI.MVVM;
 using DevKit.UI.MVVM.Bases;
 using JustUseMe.Data.Settings;
-using R3;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using JustUseMe.Shared.Localization;
@@ -30,6 +29,8 @@ namespace JustUseMe.UI.MVVM
     {
         private readonly SettingsModel _settingsModel;
         private readonly ILocalizationLoader _settingsLocaleLoader;
+        private readonly ILocalizationCoordinator _coordinator;
+
         private AsyncOperationHandle? _settingsDataHandle;
         private CancellationTokenSource _localeCts;
 
@@ -37,11 +38,13 @@ namespace JustUseMe.UI.MVVM
             Func<SettingsViewModel> viewModelFactory,
             IRootUIBinder rootUIBinder,
             Func<SettingsView> viewFactory,
-            SettingsLocalizationLoaderKey settingsLocaleLoaderKey) :
+            SettingsLocalizationLoaderKey settingsLocaleLoaderKey,
+            ILocalizationCoordinator coordinator) :
                 base(viewModelFactory, rootUIBinder, viewFactory)
         {
             _settingsModel = settingsModel;
             _settingsLocaleLoader = settingsLocaleLoaderKey.Value;
+            _coordinator = coordinator;
         }
 
         protected override SettingsViewModel GetViewModel()
@@ -69,7 +72,8 @@ namespace JustUseMe.UI.MVVM
             Disposes.ResetCts(ref _localeCts);
             UniTask.Create(async () =>
             {
-                _settingsLocaleLoader.Init();
+                _settingsLocaleLoader.Init(_coordinator);
+                
                 try
                 {
                     await _settingsLocaleLoader.LoadTablesAsync(_localeCts.Token);

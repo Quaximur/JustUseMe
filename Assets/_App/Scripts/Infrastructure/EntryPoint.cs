@@ -5,6 +5,7 @@ using Reflex.Injectors;
 using JustUseMe.Infrastructure.TypedKeys;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
+using JustUseMe.Shared.Localization;
 
 namespace JustUseMe.Infrastructure
 {
@@ -44,7 +45,8 @@ namespace JustUseMe.Infrastructure
                 UnityInjector.InitRootContainer();
 
                 var localizationLoader = Container.RootContainer.Resolve<RootLocalizationLoaderKey>().Value;
-                localizationLoader.Init();
+                var coordinator = Container.RootContainer.Resolve<ILocalizationCoordinator>();
+                localizationLoader.Init(coordinator);
 
                 await localizationLoader.LoadTablesAsync();
 
