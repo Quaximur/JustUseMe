@@ -8,7 +8,6 @@ using JustUseMe.UI.Custom;
 using R3;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Reflex.Attributes;
 using DevKit.Locator;
 using JustUseMe.Shared.Localization;
 
@@ -51,9 +50,10 @@ namespace JustUseMe.UI.MVVM
 
         protected override void OnInit()
         {
+            base.OnInit();
+
             _applyButton = Root.Q<Button>(name: _applyButtonName);
             _cancelChangesButton = Root.Q<Button>(name: _cancelChangesButtonName);
-            _closeButton = Root.Q<Button>(name: _closeButtonName);
 
             _sectionsContainer = Root.Q<VisualElement>(name: _sectionsContainerName);
             _sectionsContainer.Clear();
