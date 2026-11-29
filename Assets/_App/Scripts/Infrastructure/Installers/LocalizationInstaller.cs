@@ -30,7 +30,7 @@ namespace JustUseMe.Infrastructure.Installers
             var localozationLoaderKey = (SerializedLocalizationRef)Container.Resolve(_localizationKey.RegistrationType);
             var localozationLoader = localozationLoaderKey.Value;
             localozationLoader.Init();
-            localozationLoader.AddTo(this);
+            localozationLoader.AddTo(ref _disposables);
 
             await localozationLoader.LoadTablesAsync(token);
         }

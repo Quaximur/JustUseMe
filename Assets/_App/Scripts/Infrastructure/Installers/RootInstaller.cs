@@ -15,10 +15,11 @@ using UnityEngine;
 using Lifetime = Reflex.Enums.Lifetime;
 using JustUseMe.Shared;
 using Resolution = Reflex.Enums.Resolution;
+using DevKit.Utils;
 
 namespace JustUseMe.Infrastructure.Installers
 {
-    internal sealed class RootInstaller : MonoBehaviour, IInstaller
+    internal sealed class RootInstaller : MonoBehaviour, IInstaller, IDisposable
     {
         [Header("Root")]
         [SerializeField] private RootUIBinder _rootUIBinderPrefab;
@@ -33,6 +34,7 @@ namespace JustUseMe.Infrastructure.Installers
         [SerializeField] private AudioPlayer _audioPlayerPrefab;
 
         private RootUIBinder _rootUIBinder;
+        private DisposableBag _disposables = new();
 
         public void InstallBindings(ContainerBuilder builder)
         {
@@ -80,7 +82,7 @@ namespace JustUseMe.Infrastructure.Installers
 
             var saveSignal = new Subject<Unit>();
             saveSignal.Subscribe(_ => saveStateService.SaveSettings())
-                .AddTo(this);
+                .AddTo(ref _disposables);
 
             builder.RegisterValue(new SaveSettingsSignalKey(saveSignal));
 
@@ -142,7 +144,17 @@ namespace JustUseMe.Infrastructure.Installers
 
             var appSettingsApplier = new AppSettingsApplier();
             appSettingsApplier.BindSettings(appSettingsModel)
-                .AddTo(this);
+                .AddTo(ref _disposables);
+        }
+
+        private void OnDestroy()
+        {
+            Dispose();
+        }
+
+        public void Dispose()
+        {
+            Disposes.ClearDispose(ref _disposables);
         }
     }
 }

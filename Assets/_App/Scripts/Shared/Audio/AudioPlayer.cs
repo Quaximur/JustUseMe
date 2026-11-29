@@ -4,10 +4,11 @@ using R3;
 using UnityEngine.Pool;
 using JustUseMe.Shared.Utils;
 using DevKit.Utils;
+using System;
 
 namespace JustUseMe.Shared
 {
-    public class AudioPlayer : MonoBehaviour, IAudioPlayer
+    public class AudioPlayer : MonoBehaviour, IAudioPlayer, IDisposable
     {
         public readonly ReactiveProperty<float> VolumeMultiplier = new(1.0f);
         public readonly List<SfxSource> ActiveCommonSfx = new();
@@ -25,6 +26,7 @@ namespace JustUseMe.Shared
         private readonly ReactiveProperty<float> _audioVolumeFadeScale = new(1.0f);
         private readonly ObservableProd _musicProduct = new();
         private readonly ObservableProd _sfxProduct = new();
+        private DisposableBag _disposables = new();
 
         public void Init()
         {
@@ -44,10 +46,10 @@ namespace JustUseMe.Shared
             _sfxProduct.Add(_audioVolumeFadeScale);
 
             _musicProduct.Subscribe(x => _singletonMusicSource.volume = x)
-                .AddTo(this);
+                .AddTo(ref _disposables);
 
             _sfxProduct.Subscribe(x => _singletonSfxSource.volume = x)
-                .AddTo(this);
+                .AddTo(ref _disposables);
         }
 
         public void AddMusicScaler(Observable<float> musicScaler)
@@ -185,6 +187,16 @@ namespace JustUseMe.Shared
         {
             if (sfxSource != null && sfxSource.gameObject != null)
                 Destroy(sfxSource.gameObject);
+        }
+
+        private void OnDestroy()
+        {
+            Dispose();
+        }
+
+        public void Dispose()
+        {
+            Disposes.ClearDispose(ref _disposables);
         }
     }
 }
