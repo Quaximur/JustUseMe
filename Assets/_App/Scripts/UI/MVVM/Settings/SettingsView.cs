@@ -9,7 +9,6 @@ using R3;
 using UnityEngine;
 using UnityEngine.UIElements;
 using DevKit.Locator;
-using JustUseMe.Shared.Localization;
 
 namespace JustUseMe.UI.MVVM
 {
@@ -33,10 +32,6 @@ namespace JustUseMe.UI.MVVM
         [Header("PopUp"), Space(4)]
         [SerializeField] private ConfirmationSetup _confirmSetup;
 
-        [Header("Localization"), Space(4)]
-        [SerializeField] private string _applyButtonLid = "apply_btn";
-        [SerializeField] private string _cancelButtonLid = "cancel_btn";
-
         private Button _applyButton;
         private Button _cancelChangesButton;
         private VisualElement _sectionsContainer;
@@ -46,7 +41,6 @@ namespace JustUseMe.UI.MVVM
         private CompositeDisposable _disposables;
 
         private IAudioPlayer _audioPlayer;
-        private ILocalizer _localizer;
 
         protected override void OnInit()
         {
@@ -65,10 +59,6 @@ namespace JustUseMe.UI.MVVM
             _controlFactory.Init(_sectionsContainer, _tabButtonsContainer, _controlInfoContainer);
 
             _audioPlayer = ServiceLocator.Current.Get<IAudioPlayer>();
-            _localizer = ServiceLocator.Current.Get<ILocalizer>();
-
-            _localizer.Localize(_applyButton, Constants.SHARED_TABLE, _applyButtonLid);
-            _localizer.Localize(_cancelChangesButton, Constants.SHARED_TABLE, _cancelButtonLid);
         }
 
         protected override void OnBind(SettingsViewModel viewModel)

@@ -38,6 +38,10 @@ MonoBehaviour:
     m_Localized: All unapplied changes will be lost.
     m_Metadata:
       m_Items: []
+  - m_Id: 49711769348866048
+    m_Localized: SETTINGS
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 37d266f98f0040348bae7c6436056aa5
   m_currentHash:
     serializedVersion: 2
-    Hash: 560c1770a462103b84bd19d87ecd2429
+    Hash: 4d55770e44327bd1877a1a1212c0be04
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -110,6 +110,7 @@ MonoBehaviour:
     - Locale-ru
     - settings
     - shared
+    - main_menu
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: adb851bb9fe76d640b15c89de3630f7d, type: 2}

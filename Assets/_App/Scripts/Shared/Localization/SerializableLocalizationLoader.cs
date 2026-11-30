@@ -17,7 +17,7 @@ namespace JustUseMe.Shared.Localization
         public void Init(ILocalizationCoordinator coordinator)
         {
             _localizationLoadingService = new LocalizationLoadingService();
-            _localizationLoadingService.Init(coordinator, _tableCollectionSO);
+            _localizationLoadingService.Init(coordinator, _tableCollectionSO.TableReferences);
         }
 
         public UniTask LoadTablesAsync(CancellationToken token = default)

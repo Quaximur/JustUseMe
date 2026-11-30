@@ -35,6 +35,10 @@ MonoBehaviour:
     m_Key: settings_save_confirm_message
     m_Metadata:
       m_Items: []
+  - m_Id: 49711769348866048
+    m_Key: settings_title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -10,10 +10,26 @@
                     <ui:Label text="Just Use Me" class="main-menu__title"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="MenuButtons" class="main-menu__buttons">
-                    <ui:Button name="PlayButton" focusable="false" text="play" class="jum__control-button jum__control-button--cyan"/>
-                    <ui:Button name="SettingsButton" focusable="false" text="settings" class="jum__control-button jum__control-button--blue"/>
-                    <ui:Button name="CreditsButton" focusable="false" text="credits" class="jum__control-button jum__control-button--gold"/>
-                    <ui:Button name="ExitButton" focusable="false" text="exit" class="jum__control-button jum__control-button--red"/>
+                    <ui:Button name="PlayButton" focusable="false" text="play" class="jum__control-button jum__control-button--cyan">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:cfddd950c6abf524ba3cce34892a09ad" entry="Id(8228167680)"/>
+                        </Bindings>
+                    </ui:Button>
+                    <ui:Button name="SettingsButton" focusable="false" text="settings" class="jum__control-button jum__control-button--blue">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:cfddd950c6abf524ba3cce34892a09ad" entry="Id(69997682688)"/>
+                        </Bindings>
+                    </ui:Button>
+                    <ui:Button name="CreditsButton" focusable="false" text="credits" class="jum__control-button jum__control-button--gold">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:cfddd950c6abf524ba3cce34892a09ad" entry="Id(30398571017658368)"/>
+                        </Bindings>
+                    </ui:Button>
+                    <ui:Button name="ExitButton" focusable="false" text="exit" class="jum__control-button jum__control-button--red">
+                        <Bindings>
+                            <UnityEngine.Localization.LocalizedString property="text" table="GUID:cfddd950c6abf524ba3cce34892a09ad" entry="Id(161924243456)"/>
+                        </Bindings>
+                    </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

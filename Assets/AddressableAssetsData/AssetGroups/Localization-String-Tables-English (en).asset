@@ -22,6 +22,13 @@ MonoBehaviour:
     - Locale-en
     - settings
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5976c2efe9c04ba418916874c7bcf8f8
+    m_Address: MainMenu_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - main_menu
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 74139a1169bf76c44854c84195216e64
     m_Address: Shared_en
     m_ReadOnly: 1

@@ -2,39 +2,75 @@ using Cysharp.Threading.Tasks;
 using R3;
 using Reflex.Core;
 using JustUseMe.Shared.Localization;
-using JustUseMe.Shared.SerializedRefs;
 using UnityEngine;
 using System.Threading;
 using Lifetime = Reflex.Enums.Lifetime;
 using Resolution = Reflex.Enums.Resolution;
+using DevKit.InterfaceSerialization;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine.Localization.Tables;
 
 namespace JustUseMe.Infrastructure.Installers
 {
     /// <summary>
-    /// For dynamic localization registrations only.
+    /// Simple Installer for a bunch of scene scoped tables.
+    /// CAUTION: Should be only one in a scope.
     /// </summary>
     public class LocalizationInstaller : ModuleInstaller
     {
-        [SerializeReference, RealizationSelector(typeof(SerializedLocalizationRef))]
-        private SerializedLocalizationRef _localizationKey;
+        [SerializeField] private InterfaceReference<ILocaleTableCollection> _commonTables;
+        [SerializeField] private LocaleTableCollection _specificTables;
+
+        private LocalizationLoadingService _localizationLoadingService;
 
         public override void Install(ContainerBuilder builder)
         {
-            builder.RegisterValue(_localizationKey, new System.Type[] { _localizationKey.RegistrationType });
         }
 
         public override async UniTask OnInitialize(CancellationToken token = default)
         {
             token.ThrowIfCancellationRequested();
 
-            var localozationLoaderKey = (SerializedLocalizationRef)Container.Resolve(_localizationKey.RegistrationType);
-            var localozationLoader = localozationLoaderKey.Value;
-            var coordinator = Container.Resolve<ILocalizationCoordinator>();
-            
-            localozationLoader.Init(coordinator);
-            localozationLoader.AddTo(ref _disposables);
+            var tables = CollectTables();
+            if (tables == null)
+                return;
 
-            await localozationLoader.LoadTablesAsync(token);
+            var coordinator = Container.Resolve<ILocalizationCoordinator>();
+
+            _localizationLoadingService = new LocalizationLoadingService();
+            _localizationLoadingService.Init(coordinator, tables);
+            _localizationLoadingService.AddTo(ref _disposables);
+
+            await _localizationLoadingService.LoadTablesAsync(token);
         }
+
+        private IReadOnlyList<TableReference> CollectTables()
+        {
+            var common = _commonTables?.Value?.TableReferences;
+            var specific = _specificTables?.TableReferences;
+
+            var hasCommon = common is { Count: > 0 };
+            var hasSpecific = specific is { Count: > 0 };
+
+            if (hasCommon && hasSpecific)
+                return common.Concat(specific).ToArray();
+
+            if (hasCommon)
+                return common;
+                
+            if (hasSpecific)
+                return specific;
+
+            return null;
+        }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+            => _specificTables?.UpdateReferences();
+
+        private void OnEnable()
+            => _specificTables?.UpdateReferences();
+#endif
     }
 }

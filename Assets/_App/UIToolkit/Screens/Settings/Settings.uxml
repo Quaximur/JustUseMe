@@ -3,7 +3,11 @@
     <ui:VisualElement name="SettingsWrapper" picking-mode="Ignore" class="jum__window-wrapper settings__root" style="flex-grow: 1; align-items: center; justify-content: center;">
         <ui:VisualElement name="SettingsPanel" class="jum__root-panel settings__panel" style="flex-grow: 1;">
             <ui:VisualElement name="Header" class="settings__header">
-                <ui:Label class="jum__view-title" style="flex-shrink: 1;"/>
+                <ui:Label class="jum__view-title" style="flex-shrink: 1; height: 30px;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2996443a36c36ba42b1314b90733aeae" entry="Id(49711769348866048)"/>
+                    </Bindings>
+                </ui:Label>
             </ui:VisualElement>
             <ui:Button name="CloseButton" text="×" focusable="false" class="jum__close-button"/>
             <ui:VisualElement name="TabButtonsContainer" style="flex-direction: row; justify-content: center; margin-bottom: 20px; flex-shrink: 0; height: 40px;"/>
@@ -19,8 +23,16 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="ActionsContainer" class="settings__actions" style="margin-top: 20px;">
-                <ui:Button name="ApplyButton" focusable="false" text="apply" class="jum__control-button jum__control-button--cyan settings__button"/>
-                <ui:Button name="CancelChangesButton" focusable="false" text="cancel" class="jum__control-button jum__control-button--red settings__button" style="margin-left: 20px;"/>
+                <ui:Button name="ApplyButton" focusable="false" text="apply" class="jum__control-button jum__control-button--cyan settings__button">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2996443a36c36ba42b1314b90733aeae" entry="Id(12368567151493120)"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button name="CancelChangesButton" focusable="false" text="cancel" class="jum__control-button jum__control-button--red settings__button" style="margin-left: 20px;">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="GUID:2996443a36c36ba42b1314b90733aeae" entry="Id(12368639369019392)"/>
+                    </Bindings>
+                </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

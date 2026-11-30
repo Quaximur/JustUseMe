@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using DevKit.Utils;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 
 namespace JustUseMe.Shared.Localization
 {
@@ -13,11 +15,11 @@ namespace JustUseMe.Shared.Localization
     public class LocalizationLoadingService : IDisposable
     {
         private ILocalizationCoordinator _coordinator;
-        private ILocaleTableCollection _tableCollection;
+        private IReadOnlyList<TableReference> _tableCollection;
 
         private Locale _locale;
 
-        public void Init(ILocalizationCoordinator coordinator, ILocaleTableCollection tableCollection)
+        public void Init(ILocalizationCoordinator coordinator, IReadOnlyList<TableReference> tableCollection)
         {
             _coordinator = coordinator;
             _tableCollection = tableCollection;
@@ -33,11 +35,11 @@ namespace JustUseMe.Shared.Localization
 
             try
             {
-                var count = _tableCollection.TableReferences.Count;
+                var count = _tableCollection.Count;
                 var loadings = new UniTask[count];
 
                 for (var i = 0; i < count; i++)
-                    loadings[i] = _coordinator.AcquireTableAsync(_tableCollection.TableReferences[i], loadingLocale);
+                    loadings[i] = _coordinator.AcquireTableAsync(_tableCollection[i], loadingLocale);
 
                 await UniTask.WhenAll(loadings).AttachExternalCancellation(token);
             }
@@ -51,7 +53,7 @@ namespace JustUseMe.Shared.Localization
 
         private void ReleaseTables()
         {
-            foreach (var tableReference in _tableCollection.TableReferences)
+            foreach (var tableReference in _tableCollection)
                 _coordinator.ReleaseTable(tableReference, _locale);
         }
 
