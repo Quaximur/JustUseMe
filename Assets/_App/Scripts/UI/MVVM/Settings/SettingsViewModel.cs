@@ -8,8 +8,7 @@ using JustUseMe.Data;
 using JustUseMe.Data.Settings;
 using R3;
 using JustUseMe.SaveState;
-using JustUseMe.UI.MVVM;
-using JustUseMe.Shared;
+using JustUseMe.Shared.Keys;
 
 namespace JustUseMe.UI.MVVM
 {

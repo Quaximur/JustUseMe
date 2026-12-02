@@ -1,4 +1,4 @@
-using JustUseMe.Shared;
+using JustUseMe.Shared.Keys;
 using JustUseMe.Shared.Utils;
 
 namespace JustUseMe.Infrastructure.TypedKeys

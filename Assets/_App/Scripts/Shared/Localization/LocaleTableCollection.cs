@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DevKit.Utils;
 using UnityEngine;
 using UnityEngine.Localization.Tables;
@@ -8,26 +9,28 @@ namespace JustUseMe.Shared.Localization
     [Serializable]
     public class LocaleTableCollection : ILocaleTableCollection
     {
-        [field: SerializeField, InspectorReadOnly]
-        public InspectorReadonlyList<TableReference> TableReferences { get; private set; }
+        public IReadOnlyList<TableReference> TableReferences => _tableReferences;
+
+        [SerializeField, InspectorReadOnly]
+        private InspectorReadonlyList<TableReference> _tableReferences;
 
 #if UNITY_EDITOR
         [SerializeField] private UnityEditor.Localization.StringTableCollection[] _tables;
 #endif
-        
+
         public void UpdateReferences()
         {
 #if UNITY_EDITOR
             if (_tables == null)
                 return;
 
-            TableReferences.Clear();
-            TableReferences.Capacity = _tables.Length;
-            
+            _tableReferences.Clear();
+            _tableReferences.Capacity = _tables.Length;
+
             foreach (var table in _tables)
             {
                 if (table != null)
-                    TableReferences.Add(table.TableCollectionName);
+                    _tableReferences.Add(table.TableCollectionName);
             }
 #endif
         }

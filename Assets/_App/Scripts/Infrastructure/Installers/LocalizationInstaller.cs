@@ -64,13 +64,5 @@ namespace JustUseMe.Infrastructure.Installers
 
             return null;
         }
-
-#if UNITY_EDITOR
-        private void OnValidate()
-            => _specificTables?.UpdateReferences();
-
-        private void OnEnable()
-            => _specificTables?.UpdateReferences();
-#endif
     }
 }

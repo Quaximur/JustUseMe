@@ -1,10 +1,10 @@
-using DevKit.Utils;
+using System.Collections.Generic;
 using UnityEngine.Localization.Tables;
 
 namespace JustUseMe.Shared.Localization
 {
     public interface ILocaleTableCollection
     {
-        InspectorReadonlyList<TableReference> TableReferences { get; }
+        IReadOnlyList<TableReference> TableReferences { get; }
     }
 }

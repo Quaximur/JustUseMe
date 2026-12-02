@@ -1,5 +1,5 @@
 using R3;
-using JustUseMe.Shared;
+using JustUseMe.Shared.Keys;
 
 namespace JustUseMe.TypedKeys
 {

@@ -166,11 +166,9 @@ MonoBehaviour:
   _commonTables:
     _underlyingValue: {fileID: 0}
   _specificTables:
-    <TableReferences>k__BackingField:
-      _lockedItems:
-      - m_TableCollectionName: MainMenu
-    _tables:
-    - {fileID: 11400000, guid: 4685f70987e7e3b448d72f2b0df95260, type: 2}
+    _tableReferences:
+      _lockedItems: []
+    _tables: []
 --- !u!1 &652107905
 GameObject:
   m_ObjectHideFlags: 0
@@ -602,6 +600,46 @@ PrefabInstance:
     - target: {fileID: 674294277475207397, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
       propertyPath: m_Name
       value: MainMenuInstaller
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalizationLoader._tableCollection._tables.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: '_mainMenuLocalizationLoader._tableCollection._tables.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4685f70987e7e3b448d72f2b0df95260, type: 2}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: '_mainMenuLocalizationLoader._tableCollection._tables.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4685f70987e7e3b448d72f2b0df95260, type: 2}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalizationLoader._tableCollection._tableReferences.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalizationLoader._tableCollection._tablesConverter.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalizationLoader._tableCollection._tableReferences._lockedItems.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalizationLoader._tableCollection._tableReferences.Array.data[0].m_TableCollectionName
+      value: GUID:cfddd950c6abf524ba3cce34892a09ad
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalizationLoader._tableCollection._tablesConverter.Array.data[0].m_TableCollectionName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalizationLoader._tableCollection._tablesConverter.Array.data[1].m_TableCollectionName
+      value: GUID:0b2fae151df161a4b847f22893f2a3f1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalizationLoader._tableCollection._tableReferences._lockedItems.Array.data[0].m_TableCollectionName
+      value: MainMenu
       objectReference: {fileID: 0}
     - target: {fileID: 5259904621158224131, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
       propertyPath: m_LocalPosition.x

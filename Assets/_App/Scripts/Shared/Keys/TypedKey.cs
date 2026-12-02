@@ -1,4 +1,4 @@
-namespace JustUseMe.Shared
+namespace JustUseMe.Shared.Keys
 {
     public abstract class TypedKey<T>
     {
