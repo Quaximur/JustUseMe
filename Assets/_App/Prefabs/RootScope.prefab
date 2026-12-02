@@ -59,14 +59,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SparksOfTheAbyss.Infrastructure::SparksOfTheAbyss.Infrastructure.RootInstaller
   _rootUIBinderPrefab: {fileID: 3386966441830625998, guid: 7379e84a5a485594ea88920f189296ef, type: 3}
-  _rootLocalizationLoader:
+  _rootLocalization:
     _tableCollection:
       _tableReferences:
         _lockedItems:
         - m_TableCollectionName: Shared
       _tables:
       - {fileID: 11400000, guid: 8373e0c183ed08b40a9784f843e695f4, type: 2}
-  _settingsLocalizationLoader:
+  _settingsLocalization:
     _tableCollection:
       _tableReferences:
         _lockedItems:

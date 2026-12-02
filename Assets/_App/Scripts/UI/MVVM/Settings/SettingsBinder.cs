@@ -9,17 +9,9 @@ using JustUseMe.Shared;
 using DevKit.Utils;
 using Cysharp.Threading.Tasks;
 using System.Threading;
-using JustUseMe.Shared.Keys;
 
 namespace JustUseMe.UI.MVVM
 {
-    public class SettingsLocalizationLoaderKey : TypedKey<ILocalizationLoader>
-    {
-        public SettingsLocalizationLoaderKey(ILocalizationLoader value) : base(value)
-        {
-        }
-    }
-
     /// <summary>
     /// Transient binder for SettingsView and SettingsViewModel. 
     /// It handles the loading of settings data and localization tables, 
@@ -29,7 +21,7 @@ namespace JustUseMe.UI.MVVM
     public class SettingsBinder : SimpleAttachBinder<SettingsView, SettingsViewModel>
     {
         private readonly SettingsModel _settingsModel;
-        private readonly ILocalizationLoader _settingsLocaleLoader;
+        private readonly ILocalizationLoader _settingsLocalization;
         private readonly ILocalizationCoordinator _coordinator;
 
         private AsyncOperationHandle? _settingsDataHandle;
@@ -44,7 +36,7 @@ namespace JustUseMe.UI.MVVM
                 base(viewModelFactory, rootUIBinder, viewFactory)
         {
             _settingsModel = settingsModel;
-            _settingsLocaleLoader = settingsLocaleLoaderKey.Value;
+            _settingsLocalization = settingsLocaleLoaderKey.Value;
             _coordinator = coordinator;
         }
 
@@ -80,11 +72,11 @@ namespace JustUseMe.UI.MVVM
             Disposes.ResetCts(ref _localeCts);
             UniTask.Create(async () =>
             {
-                _settingsLocaleLoader.Init(_coordinator);
+                _settingsLocalization.Init(_coordinator);
 
                 try
                 {
-                    await _settingsLocaleLoader.LoadTablesAsync(_localeCts.Token);
+                    await _settingsLocalization.LoadTablesAsync(_localeCts.Token);
 
                     isLocaleLoaded = true;
                     if (settingsData != null)
@@ -110,7 +102,7 @@ namespace JustUseMe.UI.MVVM
 
             Disposes.ClearCts(ref _localeCts);
 
-            _settingsLocaleLoader.Dispose();
+            _settingsLocalization.Dispose();
 
             base.DisposeInstances();
         }

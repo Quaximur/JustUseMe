@@ -23,10 +23,10 @@ namespace JustUseMe.Infrastructure.Installers
     {
         [Header("Root")]
         [SerializeField] private RootUIBinder _rootUIBinderPrefab;
-        [SerializeField] private RawLocalization _rootLocalizationLoader;
+        [SerializeField] private RawLocalization _rootLocalization;
 
         [Space(4), Header("Settings")]
-        [SerializeField] private RawLocalization _settingsLocalizationLoader;
+        [SerializeField] private RawLocalization _settingsLocalization;
         [SerializeField] private SettingsView _settingsViewPrefab;
         [SerializeField] private ConfirmPopUpView _confirmPopUpPrefab;
 
@@ -38,8 +38,8 @@ namespace JustUseMe.Infrastructure.Installers
 
         private void OnValidate()
         {
-            _rootLocalizationLoader?.UpdateReferences();
-            _settingsLocalizationLoader?.UpdateReferences();
+            _rootLocalization?.UpdateReferences();
+            _settingsLocalization?.UpdateReferences();
         }
 
         public void InstallBindings(ContainerBuilder builder)
@@ -61,10 +61,10 @@ namespace JustUseMe.Infrastructure.Installers
             RegisterUI(builder);
             RegisterAudio(builder);
 
-            builder.RegisterValue(new RootLocalizationLoaderKey(_rootLocalizationLoader));
-            _disposables.Add(_rootLocalizationLoader);
+            builder.RegisterValue(new RootLocalizationLoaderKey(_rootLocalization));
+            _disposables.Add(_rootLocalization);
 
-            builder.RegisterValue(new SettingsLocalizationLoaderKey(_settingsLocalizationLoader)); // used in Binder
+            builder.RegisterValue(new SettingsLocalizationLoaderKey(_settingsLocalization)); // used in Binder
 
             builder.OnContainerBuilt += OnBuilt;
         }

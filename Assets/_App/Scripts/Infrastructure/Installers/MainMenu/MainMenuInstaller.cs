@@ -12,7 +12,12 @@ namespace JustUseMe.Infrastructure.Installers
     public class MainMenuInstaller : ModuleInstaller
     {
         [SerializeField] private MainMenuView _mainMenuViewPrefab;
-        [SerializeField] private RawLocalization _mainMenuLocalizationLoader;
+        [SerializeField] private RawLocalization _mainMenuLocalization;
+
+        private void OnValidate()
+        {
+            _mainMenuLocalization?.UpdateReferences();
+        }
 
         public override void Install(ContainerBuilder builder)
         {
@@ -22,20 +27,15 @@ namespace JustUseMe.Infrastructure.Installers
         public override async UniTask OnInitialize(CancellationToken token = default)
         {
             token.ThrowIfCancellationRequested();
-            
+
             var coordinator = Container.Resolve<ILocalizationCoordinator>();
-            _mainMenuLocalizationLoader.Init(coordinator);
-            _mainMenuLocalizationLoader.AddTo(ref _disposables);
-            
-            await _mainMenuLocalizationLoader.LoadTablesAsync(token);
+            _mainMenuLocalization.Init(coordinator);
+            _mainMenuLocalization.AddTo(ref _disposables);
+
+            await _mainMenuLocalization.LoadTablesAsync(token);
 
             var mainMenuBinder = Container.Resolve<IViewBinder<MainMenuViewModel>>();
             mainMenuBinder.Open();
-        }
-
-        private void OnValidate()
-        {
-            _mainMenuLocalizationLoader?.UpdateReferences();
         }
     }
 }
