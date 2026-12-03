@@ -15,14 +15,18 @@ namespace JustUseMe.Shared.Localization
         private InspectorReadonlyList<TableReference> _tableReferences;
 
 #if UNITY_EDITOR
-        [SerializeField] private UnityEditor.Localization.StringTableCollection[] _tables;
+        [SerializeField] protected UnityEditor.Localization.StringTableCollection[] _tables;
 #endif
 
-        public void UpdateReferences()
+        public bool CheckReferences()
         {
+            var isAllOk = true;
 #if UNITY_EDITOR
             if (_tables == null)
-                return;
+            {
+                isAllOk = false;
+                return isAllOk;
+            }
 
             _tableReferences.Clear();
             _tableReferences.Capacity = _tables.Length;
@@ -30,9 +34,17 @@ namespace JustUseMe.Shared.Localization
             foreach (var table in _tables)
             {
                 if (table != null)
+                {
                     _tableReferences.Add(table.TableCollectionName);
+                }
+                else
+                {
+                    isAllOk = false;
+                    FLogger.LogWarning($"Null table in {nameof(LocaleTableCollection)}");
+                }
             }
 #endif
+            return isAllOk;
         }
     }
 }

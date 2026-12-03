@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization.Tables;
 
 namespace JustUseMe.Shared.Localization
 {
     /// <summary>
-    /// Shared tables for different modules.
+    /// Tables from SO with Unity OnValidate.
     /// Create a ScriptableObject LocaleTableCollectionSO for it.
     /// </summary>
     [Serializable]
@@ -12,6 +14,6 @@ namespace JustUseMe.Shared.Localization
     {
         [field: SerializeField] private LocaleTableCollectionSO _tableCollectionSO;
 
-        protected override ILocaleTableCollection TableCollection => _tableCollectionSO;
+        protected override IReadOnlyList<TableReference> TableReferences => _tableCollectionSO.TableReferences;
     }
 }

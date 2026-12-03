@@ -23,10 +23,10 @@ namespace JustUseMe.Infrastructure.Installers
     {
         [Header("Root")]
         [SerializeField] private RootUIBinder _rootUIBinderPrefab;
-        [SerializeField] private RawLocalization _rootLocalization;
+        [SerializeField] private ConfigLocalization _rootLocalization;
 
         [Space(4), Header("Settings")]
-        [SerializeField] private RawLocalization _settingsLocalization;
+        [SerializeField] private ConfigLocalization _settingsLocalization;
         [SerializeField] private SettingsView _settingsViewPrefab;
         [SerializeField] private ConfirmPopUpView _confirmPopUpPrefab;
 
@@ -35,12 +35,6 @@ namespace JustUseMe.Infrastructure.Installers
 
         private RootUIBinder _rootUIBinder;
         private DisposableBag _disposables = new();
-
-        private void OnValidate()
-        {
-            _rootLocalization?.UpdateReferences();
-            _settingsLocalization?.UpdateReferences();
-        }
 
         public void InstallBindings(ContainerBuilder builder)
         {

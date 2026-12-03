@@ -10,6 +10,7 @@ using DevKit.InterfaceSerialization;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine.Localization.Tables;
+using DevKit.Utils;
 
 namespace JustUseMe.Infrastructure.Installers
 {
@@ -23,6 +24,12 @@ namespace JustUseMe.Infrastructure.Installers
         [SerializeField] private LocaleTableCollection _specificTables;
 
         private LocalizationLoadingService _localizationLoadingService;
+
+        private void OnValidate()
+        {
+            if (_specificTables == null || !_specificTables.CheckReferences())
+                FLogger.LogWarning<LocalizationInstaller>($"Invalid table references in the '{name}'.");
+        }
 
         public override void Install(ContainerBuilder builder)
         {
