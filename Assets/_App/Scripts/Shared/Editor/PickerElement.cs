@@ -27,6 +27,7 @@ namespace JustUseMe.Shared.Editor
                 objectType = typeof(Object),
                 allowSceneObjects = false
             };
+
             ObjectField.style.display = DisplayStyle.None;
 
             Add(ObjectField);
@@ -38,11 +39,9 @@ namespace JustUseMe.Shared.Editor
                 _button.style.flexGrow = 0;
                 _button.style.flexShrink = 0;
                 _button.style.width = 20;
+                _button.style.height = Length.Percent(100);
+
                 Add(_button);
-            }
-            else
-            {
-                Debug.LogWarning("JustPickerElement: Could not find the picker button in the ObjectField. The internal structure of ObjectField may have changed.");
             }
         }
 

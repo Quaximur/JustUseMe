@@ -4,6 +4,7 @@ using UnityEditor.Localization;
 using UnityEngine;
 using UnityEngine.UIElements;
 using JustUseMe.Shared.Editor;
+using UnityEngine.Localization.Tables;
 
 namespace JustUseMe.Shared.Localization
 {
@@ -14,6 +15,14 @@ namespace JustUseMe.Shared.Localization
         {
             var root = new VisualElement();
             root.style.flexGrow = 1;
+
+            if (property.type != typeof(TableReference).Name)
+            {
+                var errorLabel = new Label($"⚠️ {property.displayName} is not a TableReference");
+                errorLabel.style.color = new StyleColor(new Color(1f, 0.5f, 0.4f));
+                root.Add(errorLabel);
+                return root;
+            }
 
             var mainRow = new VisualElement();
             mainRow.style.flexDirection = FlexDirection.Row;

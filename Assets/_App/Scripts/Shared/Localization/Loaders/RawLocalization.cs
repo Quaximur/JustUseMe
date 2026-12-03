@@ -14,7 +14,7 @@ namespace JustUseMe.Shared.Localization
     {
         [SerializeField, ValidateTable]
         private TableReference[] _tableReferences;
-
+        
         protected override IReadOnlyList<TableReference> TableReferences => _tableReferences;
     }
 }
