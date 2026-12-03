@@ -60,19 +60,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: SparksOfTheAbyss.Infrastructure::SparksOfTheAbyss.Infrastructure.RootInstaller
   _rootUIBinderPrefab: {fileID: 3386966441830625998, guid: 7379e84a5a485594ea88920f189296ef, type: 3}
   _rootLocalization:
-    _tableCollection:
-      _tableReferences:
-        _lockedItems:
-        - m_TableCollectionName: Shared
-      _tables:
-      - {fileID: 11400000, guid: 8373e0c183ed08b40a9784f843e695f4, type: 2}
+    _tableReferences:
+    - m_TableCollectionName: Shared
   _settingsLocalization:
-    _tableCollection:
-      _tableReferences:
-        _lockedItems:
-        - m_TableCollectionName: SettingsData
-      _tables:
-      - {fileID: 11400000, guid: a175db6ddd4363445aee6278ffe2e9bf, type: 2}
+    _tableReferences:
+    - m_TableCollectionName: SettingsData
   _settingsViewPrefab: {fileID: 7705798607652001187, guid: 6cda63e3ff9c9b44eb7980fee15b8ffb, type: 3}
   _confirmPopUpPrefab: {fileID: 2203224453725933363, guid: 2c9007b79f18c2d41bca083d0565f1fd, type: 3}
   _audioPlayerPrefab: {fileID: 5377799553824054995, guid: 8f9073dcbbce2d34a8c86a1975e51a7f, type: 3}

@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization.Tables;
 
 namespace JustUseMe.Shared.Localization
 {
@@ -12,6 +14,6 @@ namespace JustUseMe.Shared.Localization
     {
         [SerializeField] private LocaleTableCollectionSO _tableCollectionSO;
 
-        protected override ILocaleTableCollection TableCollection => _tableCollectionSO;
+        protected override IReadOnlyList<TableReference> TableReferences => _tableCollectionSO.TableReferences;
     }
 }

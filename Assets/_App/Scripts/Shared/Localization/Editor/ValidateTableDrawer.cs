@@ -30,15 +30,6 @@ namespace JustUseMe.Shared.Localization
             tableField.style.flexShrink = 1;
             tableField.AddToClassList("unity-base-field__aligned");
 
-            var pickButton = new Button(() => ShowTablePicker(tableField))
-            {
-                text = "Pick"
-            };
-            pickButton.style.width = 24;
-            pickButton.style.marginLeft = 0;
-            pickButton.style.paddingLeft = 20;
-            pickButton.style.paddingRight = 20;
-
             tableField.RegisterValueChangedCallback(evt =>
             {
                 var prop = (SerializedProperty)tableField.userData;
@@ -47,7 +38,59 @@ namespace JustUseMe.Shared.Localization
             });
 
             mainRow.Add(tableField);
-            mainRow.Add(pickButton);
+
+            var statusLabel = new Label();
+            statusLabel.style.unityFontStyleAndWeight = FontStyle.Italic;
+            statusLabel.style.whiteSpace = WhiteSpace.Normal;
+
+            void RefreshStatus()
+            {
+                UpdateStatus(statusLabel, property);
+            }
+
+            var pickerControlID = 0;
+            var pickButton = new IMGUIContainer(() =>
+            {
+                if (GUILayout.Button("Pick", GUILayout.Width(50), GUILayout.Height(EditorGUIUtility.singleLineHeight)))
+                {
+                    pickerControlID = GUIUtility.GetControlID(FocusType.Passive);
+
+                    EditorGUIUtility.ShowObjectPicker<StringTableCollection>(
+                        null,
+                        false,
+                        string.Empty,
+                        pickerControlID
+                    );
+                }
+
+                var evt = Event.current;
+
+                if (evt.type == EventType.ExecuteCommand &&
+                    EditorGUIUtility.GetObjectPickerControlID() == pickerControlID)
+                {
+                    if (evt.commandName == "ObjectSelectorUpdated")
+                    {
+                        var picked = EditorGUIUtility.GetObjectPickerObject() as StringTableCollection;
+
+                        if (picked != null)
+                        {
+                            Debug.Log($"Picked table: {picked.TableCollectionName}");
+                            var prop = (SerializedProperty)tableField.userData;
+
+                            SetTableName(prop, picked.TableCollectionName);
+                            prop.serializedObject.ApplyModifiedProperties();
+
+                            tableField.SetValueWithoutNotify(picked.TableCollectionName);
+                            RefreshStatus();
+                        }
+                    }
+                }
+            });
+
+            pickButton.style.width = 50;
+            pickButton.style.flexShrink = 0;
+
+            tableField.Add(pickButton);
             root.Add(mainRow);
 
             var statusRow = new VisualElement();
@@ -55,60 +98,11 @@ namespace JustUseMe.Shared.Localization
             statusRow.style.marginTop = 1;
             statusRow.style.marginLeft = 2;
 
-            var statusLabel = new Label();
-            statusLabel.style.unityFontStyleAndWeight = FontStyle.Italic;
-            statusLabel.style.whiteSpace = WhiteSpace.Normal;
             statusRow.Add(statusLabel);
             root.Add(statusRow);
 
-            void RefreshStatus()
-            {
-                UpdateStatus(statusLabel, property);
-            }
-
-            root.TrackPropertyValue(property, _ =>
-            {
-                tableField.SetValueWithoutNotify(GetTableName(property));
-                RefreshStatus();
-            });
-            root.schedule.Execute(RefreshStatus).StartingIn(0);
-
+            RefreshStatus();
             return root;
-        }
-
-        private static void ShowTablePicker(TextField field)
-        {
-            var property = (SerializedProperty)field.userData;
-            var currentName = GetTableName(property);
-
-            var collections = LocalizationEditorSettings.GetStringTableCollections()
-                .Cast<LocalizationTableCollection>()
-                .Concat(LocalizationEditorSettings.GetAssetTableCollections())
-                .ToList();
-
-            var menu = new GenericMenu();
-            if (collections.Count == 0)
-            {
-                menu.AddDisabledItem(new GUIContent("(No tables found)"));
-            }
-            else
-            {
-                menu.AddItem(new GUIContent("<None>"), string.IsNullOrEmpty(currentName), () =>
-                {
-                    field.value = string.Empty;
-                });
-
-                foreach (var collection in collections)
-                {
-                    var name = collection.TableCollectionName;
-                    var isCurrent = name == currentName;
-                    menu.AddItem(new GUIContent(name), isCurrent, () =>
-                    {
-                        field.value = name;
-                    });
-                }
-            }
-            menu.DropDown(field.worldBound);
         }
 
         private static void UpdateStatus(Label label, SerializedProperty property)

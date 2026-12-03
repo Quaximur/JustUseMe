@@ -20,7 +20,9 @@ namespace JustUseMe.Infrastructure.Installers
     public class LocalizationInstaller : ModuleInstaller
     {
         [SerializeField] private InterfaceReference<ILocaleTableCollection> _commonTables;
-        [SerializeField] private LocaleTableCollection _specificTables;
+        
+        [SerializeField, ValidateTable]
+        private TableReference[] _specificTables;
 
         private LocalizationLoadingService _localizationLoadingService;
 
@@ -48,10 +50,10 @@ namespace JustUseMe.Infrastructure.Installers
         private IReadOnlyList<TableReference> CollectTables()
         {
             var common = _commonTables?.Value?.TableReferences;
-            var specific = _specificTables?.TableReferences;
+            var specific = _specificTables;
 
             var hasCommon = common is { Count: > 0 };
-            var hasSpecific = specific is { Count: > 0 };
+            var hasSpecific = specific is { Length: > 0 };
 
             if (hasCommon && hasSpecific)
                 return common.Concat(specific).ToArray();

@@ -27,7 +27,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
-    - main_menu
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 74139a1169bf76c44854c84195216e64
     m_Address: Shared_en

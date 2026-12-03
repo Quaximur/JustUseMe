@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization.Tables;
 
 namespace JustUseMe.Shared.Localization
 {
@@ -10,12 +12,9 @@ namespace JustUseMe.Shared.Localization
     [Serializable]
     public class RawLocalization : BaseLocalizationLoader
     {
-        [SerializeField] private LocaleTableCollection _tableCollection;
-        protected override ILocaleTableCollection TableCollection => _tableCollection;
+        [SerializeField, ValidateTable]
+        private TableReference[] _tableReferences;
 
-        public void UpdateReferences()
-        {
-            _tableCollection?.UpdateReferences();
-        }
+        protected override IReadOnlyList<TableReference> TableReferences => _tableReferences;
     }
 }

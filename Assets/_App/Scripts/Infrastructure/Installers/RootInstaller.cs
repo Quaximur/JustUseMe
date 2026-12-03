@@ -36,12 +36,6 @@ namespace JustUseMe.Infrastructure.Installers
         private RootUIBinder _rootUIBinder;
         private DisposableBag _disposables = new();
 
-        private void OnValidate()
-        {
-            _rootLocalization?.UpdateReferences();
-            _settingsLocalization?.UpdateReferences();
-        }
-
         public void InstallBindings(ContainerBuilder builder)
         {
             Application.quitting += OnProjectDispose;

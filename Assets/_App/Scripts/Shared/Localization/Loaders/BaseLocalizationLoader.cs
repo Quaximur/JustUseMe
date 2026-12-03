@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using UnityEngine.Localization.Tables;
 
 namespace JustUseMe.Shared.Localization
 {
@@ -9,12 +11,12 @@ namespace JustUseMe.Shared.Localization
     {
         protected LocalizationLoadingService _localizationLoadingService;
 
-        protected abstract ILocaleTableCollection TableCollection { get; }
+        protected abstract IReadOnlyList<TableReference> TableReferences { get; }
         
         public virtual void Init(ILocalizationCoordinator coordinator)
         {
             _localizationLoadingService = new LocalizationLoadingService();
-            _localizationLoadingService.Init(coordinator, TableCollection.TableReferences);
+            _localizationLoadingService.Init(coordinator, TableReferences);
         }
 
         public virtual UniTask LoadTablesAsync(CancellationToken token = default)

@@ -14,11 +14,6 @@ namespace JustUseMe.Infrastructure.Installers
         [SerializeField] private MainMenuView _mainMenuViewPrefab;
         [SerializeField] private RawLocalization _mainMenuLocalization;
 
-        private void OnValidate()
-        {
-            _mainMenuLocalization?.UpdateReferences();
-        }
-
         public override void Install(ContainerBuilder builder)
         {
             builder.RegisterMVVM<MainMenuView, MainMenuViewModel>(_mainMenuViewPrefab);

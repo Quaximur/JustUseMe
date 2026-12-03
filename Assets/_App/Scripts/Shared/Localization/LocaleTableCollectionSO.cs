@@ -8,17 +8,9 @@ namespace JustUseMe.Shared.Localization
         menuName = "Scriptable Objects/" + nameof(LocaleTableCollectionSO))]
     public class LocaleTableCollectionSO : ScriptableObject, ILocaleTableCollection
     {
-        public IReadOnlyList<TableReference> TableReferences => _rawData.TableReferences;
+        public IReadOnlyList<TableReference> TableReferences => _tableReferences;
 
-        [SerializeField]
-        private LocaleTableCollection _rawData;
-
-#if UNITY_EDITOR
-        private void OnValidate()
-            => _rawData?.UpdateReferences();
-
-        private void OnEnable()
-            => _rawData?.UpdateReferences();
-#endif
+        [SerializeField, ValidateTable]
+        private TableReference[] _tableReferences;
     }
 }
