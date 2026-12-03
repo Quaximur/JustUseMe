@@ -20,14 +20,17 @@ namespace JustUseMe.Infrastructure.Installers
     /// </summary>
     public class LocalizationInstaller : ModuleInstaller
     {
-        [SerializeField] private InterfaceReference<ILocaleTableCollection> _commonTables;
+        [SerializeField] private LocaleTableCollectionSO[] _commonTables;
         [SerializeField] private LocaleTableCollection _specificTables;
 
         private LocalizationLoadingService _localizationLoadingService;
 
         private void OnValidate()
         {
-            if (_specificTables == null || !_specificTables.CheckReferences())
+            if (_specificTables == null)
+                return;
+                
+            if (!_specificTables.CheckReferences())
                 FLogger.LogWarning<LocalizationInstaller>($"Invalid table references in the '{name}'.");
         }
 
@@ -39,7 +42,7 @@ namespace JustUseMe.Infrastructure.Installers
         {
             token.ThrowIfCancellationRequested();
 
-            var tables = CollectTables();
+            var tables = GetCollectedTablesOrNull();
             if (tables == null)
                 return;
 
@@ -52,24 +55,41 @@ namespace JustUseMe.Infrastructure.Installers
             await _localizationLoadingService.LoadTablesAsync(token);
         }
 
-        private IReadOnlyList<TableReference> CollectTables()
+        private IReadOnlyList<TableReference> GetCollectedTablesOrNull()
         {
-            var common = _commonTables?.Value?.TableReferences;
-            var specific = _specificTables?.TableReferences;
+            var result = new HashSet<TableReference>();
 
-            var hasCommon = common is { Count: > 0 };
-            var hasSpecific = specific is { Count: > 0 };
+            if (_commonTables != null)
+            {
+                foreach (var collection in _commonTables)
+                {
+                    if (collection == null || collection.TableReferences == null)
+                        continue;
 
-            if (hasCommon && hasSpecific)
-                return common.Concat(specific).ToArray();
+                    foreach (var table in collection.TableReferences)
+                    {
+                        if (!table.Equals(default))
+                            result.Add(table);
+                        else
+                            FLogger.LogWarning($"Null table in {nameof(LocaleTableCollectionSO)}: {collection.name}");
+                    }
+                }
+            }
 
-            if (hasCommon)
-                return common;
-                
-            if (hasSpecific)
-                return specific;
+            if (_specificTables?.TableReferences != null)
+            {
+                foreach (var table in _specificTables.TableReferences)
+                {
+                    if (!table.Equals(default))
+                        result.Add(table);
+                    else
+                        FLogger.LogWarning($"Null table in {nameof(LocaleTableCollection)}: {name}");
+                }
+            }
 
-            return null;
+            return result.Count > 0
+                ? result.ToArray()
+                : null;
         }
     }
 }
