@@ -600,7 +600,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
       propertyPath: _mainMenuLocalization._tableReferences.Array.data[1].m_TableCollectionName
-      value: MainMenu
+      value: SettingsData
       objectReference: {fileID: 0}
     - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
       propertyPath: _mainMenuLocalization._tableReferences.Array.data[2].m_TableCollectionName

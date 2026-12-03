@@ -3,8 +3,7 @@ using UnityEditor;
 using UnityEditor.Localization;
 using UnityEngine;
 using UnityEngine.UIElements;
-using System.Linq;
-using UnityEditor.UIElements;
+using JustUseMe.Shared.Editor;
 
 namespace JustUseMe.Shared.Localization
 {
@@ -30,15 +29,6 @@ namespace JustUseMe.Shared.Localization
             tableField.style.flexShrink = 1;
             tableField.AddToClassList("unity-base-field__aligned");
 
-            tableField.RegisterValueChangedCallback(evt =>
-            {
-                var prop = (SerializedProperty)tableField.userData;
-                SetTableName(prop, evt.newValue);
-                prop.serializedObject.ApplyModifiedProperties();
-            });
-
-            mainRow.Add(tableField);
-
             var statusLabel = new Label();
             statusLabel.style.unityFontStyleAndWeight = FontStyle.Italic;
             statusLabel.style.whiteSpace = WhiteSpace.Normal;
@@ -48,60 +38,45 @@ namespace JustUseMe.Shared.Localization
                 UpdateStatus(statusLabel, property);
             }
 
-            var pickerControlID = 0;
-            var pickButton = new IMGUIContainer(() =>
+            tableField.RegisterValueChangedCallback(evt =>
             {
-                if (GUILayout.Button("Pick", GUILayout.Width(50), GUILayout.Height(EditorGUIUtility.singleLineHeight)))
-                {
-                    pickerControlID = GUIUtility.GetControlID(FocusType.Passive);
-
-                    EditorGUIUtility.ShowObjectPicker<StringTableCollection>(
-                        null,
-                        false,
-                        string.Empty,
-                        pickerControlID
-                    );
-                }
-
-                var evt = Event.current;
-
-                if (evt.type == EventType.ExecuteCommand &&
-                    EditorGUIUtility.GetObjectPickerControlID() == pickerControlID)
-                {
-                    if (evt.commandName == "ObjectSelectorUpdated")
-                    {
-                        var picked = EditorGUIUtility.GetObjectPickerObject() as StringTableCollection;
-
-                        if (picked != null)
-                        {
-                            Debug.Log($"Picked table: {picked.TableCollectionName}");
-                            var prop = (SerializedProperty)tableField.userData;
-
-                            SetTableName(prop, picked.TableCollectionName);
-                            prop.serializedObject.ApplyModifiedProperties();
-
-                            tableField.SetValueWithoutNotify(picked.TableCollectionName);
-                            RefreshStatus();
-                        }
-                    }
-                }
+                var prop = (SerializedProperty)tableField.userData;
+                SetTableName(prop, evt.newValue);
+                prop.serializedObject.ApplyModifiedProperties();
+                tableField.label = evt.newValue;
+                RefreshStatus();
             });
 
-            pickButton.style.width = 50;
-            pickButton.style.flexShrink = 0;
+            mainRow.Add(tableField);
 
-            tableField.Add(pickButton);
+            var collectionPicker = new PickerElement();
+            collectionPicker.style.flexShrink = 0;
+            collectionPicker.style.marginLeft = 2;
+            collectionPicker.ObjectField.objectType = typeof(LocalizationTableCollection);
+            collectionPicker.ObjectField.RegisterValueChangedCallback((collection) =>
+            {
+                if (collection.newValue is LocalizationTableCollection selectedCollection)
+                    tableField.value = selectedCollection.TableCollectionName;
+                else
+                    tableField.value = string.Empty;
+                RefreshStatus();;
+            });
+            collectionPicker.style.marginTop = 1;
+            collectionPicker.style.marginBottom = 1;
+            collectionPicker.PickerButton.style.height = 20;
+            tableField.Add(collectionPicker);
             root.Add(mainRow);
 
             var statusRow = new VisualElement();
             statusRow.style.flexDirection = FlexDirection.Row;
             statusRow.style.marginTop = 1;
             statusRow.style.marginLeft = 2;
-
+            
             statusRow.Add(statusLabel);
             root.Add(statusRow);
 
             RefreshStatus();
+
             return root;
         }
 
