@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MainMenuLocaleTableCollectionSO
   m_EditorClassIdentifier: JustUseMe.Shared::JustUseMe.Shared.Localization.LocaleTableCollectionSO
   _tableReferences:
-    _lockedItems: []
+    _lockedItems:
+    - m_TableCollectionName: MainMenu
   _tables:
   - {fileID: 11400000, guid: 4685f70987e7e3b448d72f2b0df95260, type: 2}
