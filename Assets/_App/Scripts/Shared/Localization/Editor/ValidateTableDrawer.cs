@@ -1,10 +1,8 @@
 #if UNITY_EDITOR
-using System;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEngine;
 using UnityEngine.UIElements;
-using UnityEngine.Localization.Tables;
 using System.Linq;
 using UnityEditor.UIElements;
 
@@ -17,10 +15,6 @@ namespace JustUseMe.Shared.Localization
         {
             var root = new VisualElement();
             root.style.flexGrow = 1;
-
-            // Массивы/списки TableReference приходят сюда поэлементно
-            // (Unity применяет drawer к каждому элементу массива).
-            // Поэтому работаем с ОДНИМ TableReference.
 
             var mainRow = new VisualElement();
             mainRow.style.flexDirection = FlexDirection.Row;
@@ -56,7 +50,6 @@ namespace JustUseMe.Shared.Localization
             mainRow.Add(pickButton);
             root.Add(mainRow);
 
-            // Строка со статусом
             var statusRow = new VisualElement();
             statusRow.style.flexDirection = FlexDirection.Row;
             statusRow.style.marginTop = 1;
@@ -73,7 +66,6 @@ namespace JustUseMe.Shared.Localization
                 UpdateStatus(statusLabel, property);
             }
 
-            // отслеживаем внешние изменения
             root.TrackPropertyValue(property, _ =>
             {
                 tableField.SetValueWithoutNotify(GetTableName(property));
@@ -97,7 +89,7 @@ namespace JustUseMe.Shared.Localization
             var menu = new GenericMenu();
             if (collections.Count == 0)
             {
-                menu.AddDisabledItem(new GUIContent("(нет таблиц в проекте)"));
+                menu.AddDisabledItem(new GUIContent("(No tables found)"));
             }
             else
             {
@@ -128,7 +120,7 @@ namespace JustUseMe.Shared.Localization
 
             if (string.IsNullOrEmpty(name))
             {
-                label.text = "⚠️ Не выбрана";
+                label.text = "⚠️ Not selected";
                 label.style.color = new StyleColor(new Color(1f, 0.85f, 0.3f));
                 return;
             }
@@ -138,7 +130,7 @@ namespace JustUseMe.Shared.Localization
 
             if (collection == null)
             {
-                label.text = $"⚠️ Not found — таблица \"{name}\" отсутствует в проекте";
+                label.text = $"⚠️ \"{name}\" Not found";
                 label.style.color = new StyleColor(new Color(1f, 0.5f, 0.4f));
                 return;
             }
@@ -147,7 +139,6 @@ namespace JustUseMe.Shared.Localization
             label.style.color = new StyleColor(new Color(0.6f, 0.85f, 0.6f));
         }
 
-        // TableReference хранит имя в m_TableCollectionName
         private static string GetTableName(SerializedProperty prop)
         {
             var nameProp = prop.FindPropertyRelative("m_TableCollectionName");
@@ -160,7 +151,6 @@ namespace JustUseMe.Shared.Localization
             if (nameProp == null) return;
             nameProp.stringValue = name ?? string.Empty;
 
-            // TableReference также хранит guid локали (если был выбран asset)
             var guidProp = prop.FindPropertyRelative("m_TableCollectionNameGuidString");
             if (guidProp != null)
                 guidProp.stringValue = string.Empty;
