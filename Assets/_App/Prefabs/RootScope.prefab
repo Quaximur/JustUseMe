@@ -61,7 +61,7 @@ MonoBehaviour:
   _rootUIBinderPrefab: {fileID: 3386966441830625998, guid: 7379e84a5a485594ea88920f189296ef, type: 3}
   _rootLocalization:
     _tableReferences:
-    - m_TableCollectionName: MainMenu
+    - m_TableCollectionName: Shared
   _settingsLocalization:
     _tableReferences:
     - m_TableCollectionName: SettingsData

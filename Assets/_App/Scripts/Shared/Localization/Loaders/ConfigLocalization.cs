@@ -6,7 +6,7 @@ using UnityEngine.Localization.Tables;
 namespace JustUseMe.Shared.Localization
 {
     /// <summary>
-    /// Shared tables for different modules.
+    /// Tables from SO with Unity OnValidate.
     /// Create a ScriptableObject LocaleTableCollectionSO for it.
     /// </summary>
     [Serializable]
