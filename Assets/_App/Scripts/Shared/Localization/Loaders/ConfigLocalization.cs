@@ -12,7 +12,7 @@ namespace JustUseMe.Shared.Localization
     [Serializable]
     public class ConfigLocalization : BaseLocalizationLoader
     {
-        [field: SerializeField] private LocaleTableCollectionSO _tableCollectionSO;
+        [SerializeField] private LocaleTableCollectionSO _tableCollectionSO;
 
         protected override IReadOnlyList<TableReference> TableReferences => _tableCollectionSO.TableReferences;
     }

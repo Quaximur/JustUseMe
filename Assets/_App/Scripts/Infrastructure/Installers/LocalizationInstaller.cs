@@ -21,18 +21,11 @@ namespace JustUseMe.Infrastructure.Installers
     public class LocalizationInstaller : ModuleInstaller
     {
         [SerializeField] private LocaleTableCollectionSO[] _commonTables;
-        [SerializeField] private LocaleTableCollection _specificTables;
+        
+        [SerializeField, ValidateTable]
+        private TableReference[] _specificTables;
 
         private LocalizationLoadingService _localizationLoadingService;
-
-        private void OnValidate()
-        {
-            if (_specificTables == null)
-                return;
-                
-            if (!_specificTables.CheckReferences())
-                FLogger.LogWarning<LocalizationInstaller>($"Invalid table references in the '{name}'.");
-        }
 
         public override void Install(ContainerBuilder builder)
         {
@@ -76,9 +69,9 @@ namespace JustUseMe.Infrastructure.Installers
                 }
             }
 
-            if (_specificTables?.TableReferences != null)
+            if (_specificTables != null)
             {
-                foreach (var table in _specificTables.TableReferences)
+                foreach (var table in _specificTables)
                 {
                     if (!table.Equals(default))
                         result.Add(table);

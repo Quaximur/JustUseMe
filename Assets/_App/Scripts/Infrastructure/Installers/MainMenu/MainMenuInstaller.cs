@@ -12,7 +12,7 @@ namespace JustUseMe.Infrastructure.Installers
     public class MainMenuInstaller : ModuleInstaller
     {
         [SerializeField] private MainMenuView _mainMenuViewPrefab;
-        [SerializeField] private ConfigLocalization _mainMenuLocalization;
+        [SerializeField] private RawLocalization _mainMenuLocalization;
 
         public override void Install(ContainerBuilder builder)
         {

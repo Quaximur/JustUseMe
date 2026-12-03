@@ -23,10 +23,10 @@ namespace JustUseMe.Infrastructure.Installers
     {
         [Header("Root")]
         [SerializeField] private RootUIBinder _rootUIBinderPrefab;
-        [SerializeField] private ConfigLocalization _rootLocalization;
+        [SerializeField] private RawLocalization _rootLocalization;
 
         [Space(4), Header("Settings")]
-        [SerializeField] private ConfigLocalization _settingsLocalization;
+        [SerializeField] private RawLocalization _settingsLocalization;
         [SerializeField] private SettingsView _settingsViewPrefab;
         [SerializeField] private ConfirmPopUpView _confirmPopUpPrefab;
 
