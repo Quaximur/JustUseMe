@@ -16,12 +16,17 @@ namespace JustUseMe.Shared.Localization
 
 #if UNITY_EDITOR
         [SerializeField] private UnityEditor.Localization.StringTableCollection[] _tables;
-#endif
 
         private void OnValidate()
         {
             UpdateReferences();
         }
+
+        private void OnEnable()
+        {
+            UpdateReferences();
+        }
+#endif
 
         public void UpdateReferences()
         {
