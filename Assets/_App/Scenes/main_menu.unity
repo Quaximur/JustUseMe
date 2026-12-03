@@ -551,6 +551,10 @@ PrefabInstance:
       value: MainMenuInstaller
       objectReference: {fileID: 0}
     - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
+      propertyPath: _mainMenuLocalization._tr.m_TableCollectionName
+      value: MainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386938688817355457, guid: 97eaa17917656e64a908d68488be1bca, type: 3}
       propertyPath: _mainMenuLocalization._tableCollection._tables.Array.size
       value: 1
       objectReference: {fileID: 0}

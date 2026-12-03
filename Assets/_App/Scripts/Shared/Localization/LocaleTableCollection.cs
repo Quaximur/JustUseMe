@@ -13,7 +13,10 @@ namespace JustUseMe.Shared.Localization
 
         [SerializeField, InspectorReadOnly]
         private InspectorReadonlyList<TableReference> _tableReferences;
-
+        
+        [SerializeField, ValidateTable]
+        private List<TableReference> _testTableReferences;
+        
 #if UNITY_EDITOR
         [SerializeField] private UnityEditor.Localization.StringTableCollection[] _tables;
 #endif

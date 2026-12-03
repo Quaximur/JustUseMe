@@ -10,8 +10,7 @@ namespace JustUseMe.Shared.Localization
     [Serializable]
     public class RawLocalization : BaseLocalizationLoader
     {
-        [field: SerializeField] private LocaleTableCollection _tableCollection;
-
+        [SerializeField] private LocaleTableCollection _tableCollection;
         protected override ILocaleTableCollection TableCollection => _tableCollection;
 
         public void UpdateReferences()
