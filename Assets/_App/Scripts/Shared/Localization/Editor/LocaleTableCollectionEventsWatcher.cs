@@ -22,17 +22,17 @@ namespace JustUseMe.Shared.Localization.Editor
 
         private static void OnCollectionRemoved(LocalizationTableCollection collection)
         {
-            RefreshAllCollections();
+            EditorApplication.delayCall += () => RefreshAllCollections();
         }
 
         private static void OnCollectionAdded(LocalizationTableCollection collection)
         {
-            RefreshAllCollections();
+            EditorApplication.delayCall += () => RefreshAllCollections();
         }
 
         private static void OnCollectionModified(object sender, LocalizationTableCollection collection)
         {
-            RefreshAllCollections();
+            EditorApplication.delayCall += () => RefreshAllCollections();
         }
 
         public static void RefreshAllCollections()
@@ -47,6 +47,7 @@ namespace JustUseMe.Shared.Localization.Editor
                 var target = AssetDatabase.LoadAssetAtPath<LocaleTableCollectionSO>(assetPath);
                 if (target == null)
                     continue;
+                    
                 FLogger.LogGood($"Refreshing {target.name} LocaleTableCollectionSO");
                 target.UpdateReferences();
                 EditorUtility.SetDirty(target);
