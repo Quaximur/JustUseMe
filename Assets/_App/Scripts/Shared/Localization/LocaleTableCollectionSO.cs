@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DevKit.Utils;
 using UnityEngine;
@@ -39,10 +40,27 @@ namespace JustUseMe.Shared.Localization
 
             foreach (var table in _tables)
             {
-                if (table != null)
-                    _tableReferences.Add(table.TableCollectionName);
+                if (table is not null)
+                {
+                    try
+                    {
+                        _tableReferences.Add(table.TableCollectionName);
+                    }
+                    catch (NullReferenceException)
+                    {
+                        // Restored asset may exist but not yet loaded, so we can get null reference exception 
+                        // when trying to access its properties.
+                        // Ok?
+                    }
+                    catch (Exception ex)
+                    {
+                        FLogger.LogError($"Failed to add table reference for {table.name}: {ex.Message}");
+                    }
+                }
                 else
+                {
                     FLogger.LogWarning($"Null table in {nameof(LocaleTableCollectionSO)}: {name}");
+                }
             }
 #endif
         }

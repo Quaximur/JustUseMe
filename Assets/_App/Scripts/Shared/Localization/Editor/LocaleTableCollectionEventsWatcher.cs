@@ -47,8 +47,7 @@ namespace JustUseMe.Shared.Localization.Editor
                 var target = AssetDatabase.LoadAssetAtPath<LocaleTableCollectionSO>(assetPath);
                 if (target == null)
                     continue;
-                    
-                FLogger.LogGood($"Refreshing {target.name} LocaleTableCollectionSO");
+
                 target.UpdateReferences();
                 EditorUtility.SetDirty(target);
             }
