@@ -2,20 +2,15 @@
 using UnityEditor;
 using UnityEditor.Localization;
 
-namespace JustUseMe.Shared.Localization.Editor
+namespace JustUseMe.Shared.Localization
 {
     [InitializeOnLoad]
-    public static class LocaleTableCollectionEventsWatcher
+    internal static class LocaleTableCollectionEventsWatcher
     {
-        static LocaleTableCollectionEventsWatcher()
+        static LocaleTableCollectionEventsWatcher() 
         {
-            LocalizationEditorSettings.EditorEvents.CollectionRemoved -= OnCollectionRemoved;
             LocalizationEditorSettings.EditorEvents.CollectionRemoved += OnCollectionRemoved;
-
-            LocalizationEditorSettings.EditorEvents.CollectionAdded -= OnCollectionAdded;
             LocalizationEditorSettings.EditorEvents.CollectionAdded += OnCollectionAdded;
-
-            LocalizationEditorSettings.EditorEvents.CollectionModified -= OnCollectionModified;
             LocalizationEditorSettings.EditorEvents.CollectionModified += OnCollectionModified;
         }
 
@@ -39,11 +34,13 @@ namespace JustUseMe.Shared.Localization.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 return;
 
-            string[] guids = AssetDatabase.FindAssets($"t:{nameof(LocaleTableCollectionSO)}");
-            for (int i = 0; i < guids.Length; i++)
+            var guids = AssetDatabase.FindAssets($"t:{nameof(LocaleTableCollectionSO)}");
+
+            for (var i = 0; i < guids.Length; i++)
             {
-                string assetPath = AssetDatabase.GUIDToAssetPath(guids[i]);
+                var assetPath = AssetDatabase.GUIDToAssetPath(guids[i]);
                 var target = AssetDatabase.LoadAssetAtPath<LocaleTableCollectionSO>(assetPath);
+
                 if (target == null)
                     continue;
 
