@@ -6,6 +6,7 @@
     "com.gustavopsantos.reflex": "https://github.com/Quaximur/reflex.git?path=/Assets/Reflex/#14.3.1",
     "com.quaximur.devkit": "https://github.com/Quaximur/DevKit.git#0.2.2",
     "com.quaximur.devkit.ui": "https://github.com/Quaximur/DevKit.UI.git#0.1.5",
+    "com.quaximur.devkit.localization": "https://github.com/Quaximur/DevKit.Localization.git#0.1.0",
     "com.unity.addressables": "2.9.1",
     "com.unity.ai.navigation": "2.0.12",
     "com.unity.ide.rider": "3.0.39",

@@ -37,6 +37,13 @@
       "dependencies": {},
       "hash": "72b024e71c22fa45de7dcd9478f8dc5e4e4f4580"
     },
+    "com.quaximur.devkit.localization": {
+      "version": "https://github.com/Quaximur/DevKit.Localization.git#0.1.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "f2a7ee050ccd23b66573a798369411d7f22685f4"
+    },
     "com.quaximur.devkit.ui": {
       "version": "https://github.com/Quaximur/DevKit.UI.git#0.1.5",
       "depth": 0,

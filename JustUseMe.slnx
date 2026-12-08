@@ -4,7 +4,6 @@
   <Project Path="UnityEngine.UI.csproj" />
   <Project Path="JustUseMe.Data.csproj" />
   <Project Path="JustUseMe.Shared.csproj" />
-  <Project Path="DevKit.Localization.csproj" />
   <Project Path="JustUseMe.Editor.csproj" />
   <Project Path="JustUseMe.Gameplay.csproj" />
   <Project Path="JustUseMe.Editor.Internals.csproj" />
