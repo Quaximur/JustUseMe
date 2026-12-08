@@ -4,7 +4,7 @@ using Reflex.Core;
 using JustUseMe.UI.MVVM;
 using UnityEngine;
 using System.Threading;
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 using R3;
 
 namespace JustUseMe.Infrastructure.Installers

@@ -2,7 +2,7 @@ using DevKit.Locator;
 using DevKit.UI.MVVM.Bases;
 using DevKit.Utils;
 using JustUseMe.Shared;
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 using R3;
 using TMPro;
 using UnityEngine;

@@ -5,7 +5,7 @@ using Reflex.Injectors;
 using JustUseMe.Infrastructure.TypedKeys;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 
 namespace JustUseMe.Infrastructure
 {

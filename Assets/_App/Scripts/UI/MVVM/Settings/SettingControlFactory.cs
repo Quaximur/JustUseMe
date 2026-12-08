@@ -9,7 +9,7 @@ using JustUseMe.UI.Custom;
 using R3;
 using UnityEngine;
 using UnityEngine.UIElements;
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 
 namespace JustUseMe.UI.MVVM
 {

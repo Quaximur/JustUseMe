@@ -4,7 +4,7 @@ using DevKit.UI.MVVM.Bases;
 using JustUseMe.Data.Settings;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 using JustUseMe.Shared;
 using DevKit.Utils;
 using Cysharp.Threading.Tasks;

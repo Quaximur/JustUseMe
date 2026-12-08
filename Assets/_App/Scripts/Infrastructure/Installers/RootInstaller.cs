@@ -9,7 +9,7 @@ using JustUseMe.Infrastructure.Saves;
 using JustUseMe.Infrastructure.SettingsAppliers;
 using JustUseMe.Infrastructure.TypedKeys;
 using JustUseMe.SaveState;
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 using JustUseMe.UI.MVVM;
 using UnityEngine;
 using Lifetime = Reflex.Enums.Lifetime;

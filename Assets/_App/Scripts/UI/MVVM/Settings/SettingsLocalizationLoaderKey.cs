@@ -1,4 +1,4 @@
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 using JustUseMe.Shared.Keys;
 
 namespace JustUseMe.UI.MVVM

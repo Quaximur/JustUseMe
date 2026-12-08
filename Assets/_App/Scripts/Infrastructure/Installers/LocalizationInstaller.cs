@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using R3;
 using Reflex.Core;
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 using UnityEngine;
 using System.Threading;
 using Lifetime = Reflex.Enums.Lifetime;
@@ -55,7 +55,7 @@ namespace JustUseMe.Infrastructure.Installers
             {
                 if (tables == null)
                 {
-                    FLogger.LogWarning($"Null table config in {nameof(LocaleTableCollection)}");
+                    FLogger.LogWarning($"Null table config in {nameof(LocaleTableCollectionSO)}");
                     continue;
                 }
 
@@ -63,14 +63,14 @@ namespace JustUseMe.Infrastructure.Installers
                     continue;
 
                 if (string.IsNullOrEmpty(tables.name))
-                    FLogger.LogWarning($"Empty name for {nameof(LocaleTableCollection)}");
+                    FLogger.LogWarning($"Empty name for {nameof(LocaleTableCollectionSO)}");
 
                 foreach (var tableReference in tables.TableReferences)
                 {
                     if (!tableReference.Equals(default))
                         result.Add(tableReference);
                     else
-                        FLogger.LogWarning($"Empty table in {nameof(LocaleTableCollection)}: {name}");
+                        FLogger.LogWarning($"Empty table in {nameof(LocaleTableCollectionSO)}: {name}");
                 }
             }
 

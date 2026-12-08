@@ -1,5 +1,5 @@
 using JustUseMe.Shared.Keys;
-using JustUseMe.Shared.Localization;
+using DevKit.Localization;
 
 namespace JustUseMe.Infrastructure.TypedKeys
 {
