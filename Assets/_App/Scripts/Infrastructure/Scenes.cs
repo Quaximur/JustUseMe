@@ -1,4 +1,4 @@
-namespace JustUseMe.Infrastructure
+namespace AncientLoot.Infrastructure
 {
     public static class Scenes
     {

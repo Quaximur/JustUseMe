@@ -3,9 +3,9 @@
 // using DevKit.Utils;
 // using UnityEngine.Rendering;
 // using R3;
-// using JustUseMe.Data.Settings;
+// using AncientLoot.Data.Settings;
 
-// namespace JustUseMe.Infrastructure.SettingsAppliers
+// namespace AncientLoot.Infrastructure.SettingsAppliers
 // {
 //     public class PostProcessingSettingsApplier : SettingsApplier
 //     {

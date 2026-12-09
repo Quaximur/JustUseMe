@@ -1,11 +1,11 @@
 using System;
 using DevKit.Utils;
 using R3;
-using JustUseMe.Data.Settings;
+using AncientLoot.Data.Settings;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
-namespace JustUseMe.Infrastructure.SettingsAppliers
+namespace AncientLoot.Infrastructure.SettingsAppliers
 {
     public class AppSettingsApplier : SettingsApplier
     {

@@ -4,9 +4,9 @@ using System.Linq;
 using DevKit.UI.MVVM;
 using R3;
 using DevKit.Utils;
-using JustUseMe.Data.Settings;
+using AncientLoot.Data.Settings;
 
-namespace JustUseMe.UI.MVVM
+namespace AncientLoot.UI.MVVM
 {
     public abstract class SettingsSectionViewModel : IViewModel, IDisposable
     {

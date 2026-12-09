@@ -1,0 +1,10 @@
+﻿<Solution>
+  <Project Path="AncientLoot.UI.csproj" />
+  <Project Path="AncientLoot.Infrastructure.csproj" />
+  <Project Path="UnityEngine.UI.csproj" />
+  <Project Path="AncientLoot.Data.csproj" />
+  <Project Path="AncientLoot.Shared.csproj" />
+  <Project Path="AncientLoot.Editor.csproj" />
+  <Project Path="AncientLoot.Gameplay.csproj" />
+  <Project Path="AncientLoot.Editor.Internals.csproj" />
+</Solution>

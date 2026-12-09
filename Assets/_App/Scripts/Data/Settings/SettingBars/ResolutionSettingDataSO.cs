@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace JustUseMe.Data.Settings
+namespace AncientLoot.Data.Settings
 {
     [CreateAssetMenu(fileName = "ResolutionSettingDataSO",
         menuName = "Scriptable Objects/Settings/ResolutionSettingDataSO")]

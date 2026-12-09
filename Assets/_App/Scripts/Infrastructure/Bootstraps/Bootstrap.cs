@@ -5,13 +5,13 @@ using Reflex.Extensions;
 using System;
 using R3;
 using DevKit.Utils;
-using JustUseMe.Infrastructure.TypedKeys;
-using JustUseMe.Shared.Utils;
-using JustUseMe.Infrastructure.Contexts;
+using AncientLoot.Infrastructure.TypedKeys;
+using AncientLoot.Shared.Utils;
+using AncientLoot.Infrastructure.Contexts;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 
-namespace JustUseMe.Infrastructure.Bootstraps
+namespace AncientLoot.Infrastructure.Bootstraps
 {
     public abstract class Bootstrap<TEnterContext, TExitContext> : MonoBehaviour, IDisposable
         where TEnterContext : IEnterContext

@@ -1,13 +1,13 @@
 using Cysharp.Threading.Tasks;
 using DevKit.UI.MVVM;
 using Reflex.Core;
-using JustUseMe.UI.MVVM;
+using AncientLoot.UI.MVVM;
 using UnityEngine;
 using System.Threading;
 using DevKit.Localization;
 using R3;
 
-namespace JustUseMe.Infrastructure.Installers
+namespace AncientLoot.Infrastructure.Installers
 {
     public class MainMenuInstaller : ModuleInstaller
     {

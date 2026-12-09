@@ -1,4 +1,4 @@
-namespace JustUseMe.Data.GameState
+namespace AncientLoot.Data.GameState
 {
     public interface IGameState
     {

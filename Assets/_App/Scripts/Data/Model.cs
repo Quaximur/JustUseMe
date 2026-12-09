@@ -1,4 +1,4 @@
-namespace JustUseMe.Data
+namespace AncientLoot.Data
 {
     public abstract class Model<T>
     {

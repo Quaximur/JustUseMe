@@ -1,7 +1,7 @@
 using DevKit.Localization;
-using JustUseMe.Shared.Keys;
+using AncientLoot.Shared.Keys;
 
-namespace JustUseMe.UI.MVVM
+namespace AncientLoot.UI.MVVM
 {
     public class SettingsLocalizationLoaderKey : TypedKey<ILocalizationLoader>
     {

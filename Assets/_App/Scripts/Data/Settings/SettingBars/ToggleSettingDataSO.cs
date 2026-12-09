@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JustUseMe.Data.Settings
+namespace AncientLoot.Data.Settings
 {
     [CreateAssetMenu(fileName = "ToggleSettingDataSO", menuName = "Scriptable Objects/Settings/ToggleSettingDataSO")]
     public class ToggleSettingDataSO : SettingBarDataSO, IToggleSettingData

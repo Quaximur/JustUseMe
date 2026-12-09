@@ -2,7 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Reflex.Core;
 
-namespace JustUseMe.Infrastructure.Installers
+namespace AncientLoot.Infrastructure.Installers
 {
     public interface IModuleInstaller
     {

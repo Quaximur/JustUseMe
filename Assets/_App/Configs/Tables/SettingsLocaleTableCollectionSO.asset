@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17f09e6688014a5a83d252807b797580, type: 3}
   m_Name: SettingsLocaleTableCollectionSO
-  m_EditorClassIdentifier: JustUseMe.Shared::JustUseMe.Shared.Localization.LocaleTableCollectionSO
+  m_EditorClassIdentifier: AncientLoot.Shared::AncientLoot.Shared.Localization.LocaleTableCollectionSO
   _tableReferences:
   - m_TableCollectionName: SettingsData
   _tables:

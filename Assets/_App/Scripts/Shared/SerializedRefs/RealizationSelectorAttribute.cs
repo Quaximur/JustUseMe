@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace JustUseMe.Shared.SerializedRefs
+namespace AncientLoot.Shared.SerializedRefs
 {
     [AttributeUsage(AttributeTargets.Field)]
     public class RealizationSelectorAttribute : PropertyAttribute

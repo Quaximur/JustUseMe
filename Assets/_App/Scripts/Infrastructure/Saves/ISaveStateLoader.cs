@@ -1,4 +1,4 @@
-namespace JustUseMe.Infrastructure.Saves
+namespace AncientLoot.Infrastructure.Saves
 {
     public interface ISaveStateLoader
     {

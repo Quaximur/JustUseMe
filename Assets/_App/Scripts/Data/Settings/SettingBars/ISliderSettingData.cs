@@ -1,4 +1,4 @@
-namespace JustUseMe.Data.Settings
+namespace AncientLoot.Data.Settings
 {
     public interface ISliderSettingData<T> : ISettingBarData
     {

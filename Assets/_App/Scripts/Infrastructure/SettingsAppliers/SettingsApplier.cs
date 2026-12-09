@@ -1,7 +1,7 @@
 using System;
-using JustUseMe.Data.Settings;
+using AncientLoot.Data.Settings;
 
-namespace JustUseMe.Infrastructure.SettingsAppliers
+namespace AncientLoot.Infrastructure.SettingsAppliers
 {
     public abstract class SettingsApplier
     {

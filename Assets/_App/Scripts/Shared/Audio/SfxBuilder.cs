@@ -3,7 +3,7 @@ using DevKit.Utils;
 using R3;
 using UnityEngine;
 
-namespace JustUseMe.Shared
+namespace AncientLoot.Shared
 {
     public struct SfxBuilder
     {

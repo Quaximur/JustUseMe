@@ -1,6 +1,6 @@
-using JustUseMe.Data.Settings;
+using AncientLoot.Data.Settings;
 
-namespace JustUseMe.UI.MVVM
+namespace AncientLoot.UI.MVVM
 {
     public class InputSectionViewModel : SettingsSectionViewModel
     {

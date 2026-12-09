@@ -3,7 +3,7 @@
 // // using Unity.Cinemachine;
 // using UnityEngine;
 
-// namespace JustUseMe.Infrastructure.SettingsAppliers
+// namespace AncientLoot.Infrastructure.SettingsAppliers
 // {
 //     public class InputSettingsApplier : SettingsApplier
 //     {

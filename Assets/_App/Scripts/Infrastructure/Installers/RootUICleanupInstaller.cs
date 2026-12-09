@@ -6,7 +6,7 @@ using System.Threading;
 using Lifetime = Reflex.Enums.Lifetime;
 using Resolution = Reflex.Enums.Resolution;
 
-namespace JustUseMe.Infrastructure.Installers
+namespace AncientLoot.Infrastructure.Installers
 {
     public class RootUICleanupInstaller : ModuleInstaller
     {

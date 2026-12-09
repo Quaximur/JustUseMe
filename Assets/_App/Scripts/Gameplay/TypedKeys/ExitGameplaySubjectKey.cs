@@ -1,7 +1,7 @@
 using R3;
-using JustUseMe.Shared.Keys;
+using AncientLoot.Shared.Keys;
 
-namespace JustUseMe.TypedKeys
+namespace AncientLoot.TypedKeys
 {
     public class ExitGameplaySubjectKey : TypedKey<Subject<Unit>>
     {

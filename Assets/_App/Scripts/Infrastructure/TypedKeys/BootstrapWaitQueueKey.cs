@@ -1,7 +1,7 @@
-using JustUseMe.Shared.Keys;
-using JustUseMe.Shared.Utils;
+using AncientLoot.Shared.Keys;
+using AncientLoot.Shared.Utils;
 
-namespace JustUseMe.Infrastructure.TypedKeys
+namespace AncientLoot.Infrastructure.TypedKeys
 {
     public class BootstrapWaitQueueKey : TypedKey<WaitQueue>
     {

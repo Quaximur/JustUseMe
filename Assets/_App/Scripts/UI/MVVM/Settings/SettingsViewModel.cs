@@ -4,13 +4,13 @@ using System.Linq;
 using DevKit.UI.MVVM;
 using DevKit.Utils;
 using DevKit.UI.MVVM.Bases;
-using JustUseMe.Data;
-using JustUseMe.Data.Settings;
+using AncientLoot.Data;
+using AncientLoot.Data.Settings;
 using R3;
-using JustUseMe.SaveState;
-using JustUseMe.Shared.Keys;
+using AncientLoot.SaveState;
+using AncientLoot.Shared.Keys;
 
-namespace JustUseMe.UI.MVVM
+namespace AncientLoot.UI.MVVM
 {
     public class SaveSettingsSignalKey : TypedKey<Subject<Unit>>
     {

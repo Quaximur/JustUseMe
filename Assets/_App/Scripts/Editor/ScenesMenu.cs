@@ -6,7 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEditor.Toolbars;
 using UnityEngine;
 
-namespace JustUseMe.Editor
+namespace AncientLoot.Editor
 {
     internal static class ScenesMenu
     {

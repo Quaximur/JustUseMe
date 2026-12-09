@@ -1,9 +1,9 @@
 #if UNITY_EDITOR
-using JustUseMe.Editor.UIInternals;
+using AncientLoot.Editor.UIInternals;
 using UnityEditor;
 using UnityEngine;
 
-namespace JustUseMe.Editor.Internals
+namespace AncientLoot.Editor.Internals
 {
     internal class UIBuilderToolbarInit
     {

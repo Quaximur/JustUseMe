@@ -1,12 +1,12 @@
 using Cysharp.Threading.Tasks;
 using R3;
 using Reflex.Core;
-using JustUseMe.Infrastructure.Contexts;
-using JustUseMe.TypedKeys;
+using AncientLoot.Infrastructure.Contexts;
+using AncientLoot.TypedKeys;
 using UnityEngine;
 using System.Threading;
 
-namespace JustUseMe.Infrastructure.Bootstraps
+namespace AncientLoot.Infrastructure.Bootstraps
 {
     public class MainMenuBoot : Bootstrap<MainMenuEnterContext, MainMenuExitContext>
     {

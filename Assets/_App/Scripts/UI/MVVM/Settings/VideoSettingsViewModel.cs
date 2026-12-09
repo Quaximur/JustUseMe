@@ -1,7 +1,7 @@
-using JustUseMe.Data.Settings;
+using AncientLoot.Data.Settings;
 using R3;
 
-namespace JustUseMe.UI.MVVM
+namespace AncientLoot.UI.MVVM
 {
     public class VideoSettingsViewModel : SettingsSectionViewModel
     {

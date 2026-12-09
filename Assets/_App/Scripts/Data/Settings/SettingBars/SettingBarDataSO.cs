@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JustUseMe.Data.Settings
+namespace AncientLoot.Data.Settings
 {
     public abstract class SettingBarDataSO : ScriptableObject, ISettingBarData
     {

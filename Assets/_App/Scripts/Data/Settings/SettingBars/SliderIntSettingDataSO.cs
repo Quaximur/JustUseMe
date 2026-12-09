@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JustUseMe.Data.Settings
+namespace AncientLoot.Data.Settings
 {
     [CreateAssetMenu(fileName = "SliderIntSettingDataSO",
         menuName = "Scriptable Objects/Settings/SliderIntSettingDataSO")]

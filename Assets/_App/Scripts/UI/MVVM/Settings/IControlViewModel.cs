@@ -1,6 +1,6 @@
 using R3;
 
-namespace JustUseMe.UI.MVVM
+namespace AncientLoot.UI.MVVM
 {
     public interface IControlViewModel
     {

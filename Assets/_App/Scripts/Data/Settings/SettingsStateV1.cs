@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace JustUseMe.Data.Settings
+namespace AncientLoot.Data.Settings
 {
     [Serializable]
     public class SettingsStateV1 : ISettingsState

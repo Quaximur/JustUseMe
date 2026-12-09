@@ -2,11 +2,11 @@ using UnityEngine;
 using System.Collections.Generic;
 using R3;
 using UnityEngine.Pool;
-using JustUseMe.Shared.Utils;
+using AncientLoot.Shared.Utils;
 using DevKit.Utils;
 using System;
 
-namespace JustUseMe.Shared
+namespace AncientLoot.Shared
 {
     public class AudioPlayer : MonoBehaviour, IAudioPlayer, IDisposable
     {

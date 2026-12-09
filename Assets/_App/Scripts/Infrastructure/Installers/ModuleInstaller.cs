@@ -3,11 +3,11 @@ using Cysharp.Threading.Tasks;
 using DevKit.Utils;
 using R3;
 using Reflex.Core;
-using JustUseMe.Infrastructure.TypedKeys;
+using AncientLoot.Infrastructure.TypedKeys;
 using UnityEngine;
 using System.Threading;
 
-namespace JustUseMe.Infrastructure.Installers
+namespace AncientLoot.Infrastructure.Installers
 {
     public abstract class ModuleInstaller : MonoBehaviour, IInstaller, IModuleInstaller, IDisposable
     {

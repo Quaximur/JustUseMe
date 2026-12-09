@@ -1,6 +1,6 @@
 using System;
 
-namespace JustUseMe.Shared.Keys
+namespace AncientLoot.Shared.Keys
 {
     /// <summary>
     /// Used for dynamic registration only. 

@@ -2,7 +2,7 @@
 using Unity.UI.Builder;
 using UnityEditor;
 
-namespace JustUseMe.Editor.UIInternals
+namespace AncientLoot.Editor.UIInternals
 {
     internal class UIBuilderExtension
     {

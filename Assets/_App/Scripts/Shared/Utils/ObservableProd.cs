@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using R3;
 
-namespace JustUseMe.Shared.Utils
+namespace AncientLoot.Shared.Utils
 {
     /// <summary>
     /// Emits the product of the current values of a dynamic set of Observable&lt;float&gt; sources.

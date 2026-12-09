@@ -3,7 +3,7 @@ using R3;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace JustUseMe.Infrastructure
+namespace AncientLoot.Infrastructure
 {
     public enum LoadingLogo
     {

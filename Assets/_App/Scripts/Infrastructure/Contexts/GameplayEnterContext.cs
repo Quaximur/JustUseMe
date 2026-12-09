@@ -1,4 +1,4 @@
-namespace JustUseMe.Infrastructure.Contexts
+namespace AncientLoot.Infrastructure.Contexts
 {
     public class GameplayEnterContext : SceneContext
     {

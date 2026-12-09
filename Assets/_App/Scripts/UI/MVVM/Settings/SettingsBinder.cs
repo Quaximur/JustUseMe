@@ -1,16 +1,16 @@
 using System;
 using DevKit.UI.MVVM;
 using DevKit.UI.MVVM.Bases;
-using JustUseMe.Data.Settings;
+using AncientLoot.Data.Settings;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using DevKit.Localization;
-using JustUseMe.Shared;
+using AncientLoot.Shared;
 using DevKit.Utils;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 
-namespace JustUseMe.UI.MVVM
+namespace AncientLoot.UI.MVVM
 {
     /// <summary>
     /// Transient binder for SettingsView and SettingsViewModel. 

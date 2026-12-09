@@ -1,4 +1,4 @@
-namespace JustUseMe.Shared.Keys
+namespace AncientLoot.Shared.Keys
 {
     public abstract class TypedKey<T>
     {

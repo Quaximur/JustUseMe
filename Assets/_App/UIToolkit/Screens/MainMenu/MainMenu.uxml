@@ -7,7 +7,7 @@
         <ui:VisualElement name="ContentContainer" class="main-menu__content">
             <ui:VisualElement name="MenuPanel" class="menu__panel">
                 <ui:VisualElement name="HeaderSection" class="main-menu__header">
-                    <ui:Label text="Just Use Me" class="main-menu__title"/>
+                    <ui:Label text="AncientLoot" class="main-menu__title"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="MenuButtons" class="main-menu__buttons">
                     <ui:Button name="PlayButton" focusable="false" text="play" class="jum__control-button jum__control-button--cyan">

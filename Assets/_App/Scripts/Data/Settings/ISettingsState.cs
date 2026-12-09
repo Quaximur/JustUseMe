@@ -1,7 +1,7 @@
 using DevKit.Saves;
 using UnityEngine;
 
-namespace JustUseMe.Data.Settings
+namespace AncientLoot.Data.Settings
 {
     public interface ISettingsState : IVersioned
     {

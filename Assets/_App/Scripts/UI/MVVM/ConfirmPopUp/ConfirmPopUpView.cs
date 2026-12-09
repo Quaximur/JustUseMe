@@ -1,14 +1,14 @@
 using DevKit.Locator;
 using DevKit.UI.MVVM.Bases;
 using DevKit.Utils;
-using JustUseMe.Shared;
+using AncientLoot.Shared;
 using DevKit.Localization;
 using R3;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace JustUseMe.UI.MVVM
+namespace AncientLoot.UI.MVVM
 {
     public class ConfirmPopUpView : AttachableCanvasWindow<ConfirmPopUpViewModel>
     {

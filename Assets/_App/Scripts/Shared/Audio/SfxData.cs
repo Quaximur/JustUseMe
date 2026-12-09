@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace JustUseMe.Shared
+namespace AncientLoot.Shared
 {
     [Serializable]
     public class SfxData

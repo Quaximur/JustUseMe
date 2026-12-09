@@ -2,12 +2,12 @@ using Cysharp.Threading.Tasks;
 using DevKit.Utils;
 using Reflex.Core;
 using Reflex.Injectors;
-using JustUseMe.Infrastructure.TypedKeys;
+using AncientLoot.Infrastructure.TypedKeys;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 using DevKit.Localization;
 
-namespace JustUseMe.Infrastructure
+namespace AncientLoot.Infrastructure
 {
     internal sealed class EntryPoint
     {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace JustUseMe.Data.Settings
+namespace AncientLoot.Data.Settings
 {
     [CreateAssetMenu(fileName = "EnumSettingsDataSO", 
         menuName = "Scriptable Objects/Settings/EnumSettingsDataSO")]

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 using UnityEngine.Localization.Tables;
 using DevKit.Utils;
 
-namespace JustUseMe.Infrastructure.Installers
+namespace AncientLoot.Infrastructure.Installers
 {
     /// <summary>
     /// Simple Installer for a bunch of scene scoped tables.

@@ -1,3 +1,3 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("JustUseMe.Editor.Internals")]
+[assembly: InternalsVisibleTo("AncientLoot.Editor.Internals")]
