@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AncientLoot.Data.Settings
+namespace JustUseMe.Data.Settings
 {
     public abstract class SliderSettingDataSO<T> : SettingBarDataSO, ISliderSettingData<T>
     {

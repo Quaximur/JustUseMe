@@ -4,20 +4,20 @@ using DevKit.Saves;
 using DevKit.UI.MVVM;
 using R3;
 using Reflex.Core;
-using AncientLoot.Data.Settings;
-using AncientLoot.Infrastructure.Saves;
-using AncientLoot.Infrastructure.SettingsAppliers;
-using AncientLoot.Infrastructure.TypedKeys;
-using AncientLoot.SaveState;
+using JustUseMe.Data.Settings;
+using JustUseMe.Infrastructure.Saves;
+using JustUseMe.Infrastructure.SettingsAppliers;
+using JustUseMe.Infrastructure.TypedKeys;
+using JustUseMe.SaveState;
 using DevKit.Localization;
-using AncientLoot.UI.MVVM;
+using JustUseMe.UI.MVVM;
 using UnityEngine;
 using Lifetime = Reflex.Enums.Lifetime;
-using AncientLoot.Shared;
+using JustUseMe.Shared;
 using Resolution = Reflex.Enums.Resolution;
 using DevKit.Utils;
 
-namespace AncientLoot.Infrastructure.Installers
+namespace JustUseMe.Infrastructure.Installers
 {
     internal sealed class RootInstaller : MonoBehaviour, IInstaller, IDisposable
     {

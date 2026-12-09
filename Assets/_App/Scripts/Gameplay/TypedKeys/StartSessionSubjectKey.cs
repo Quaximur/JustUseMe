@@ -1,7 +1,7 @@
 using R3;
-using AncientLoot.Shared.Keys;
+using JustUseMe.Shared.Keys;
 
-namespace AncientLoot.TypedKeys
+namespace JustUseMe.TypedKeys
 {
     public class StartSessionSubjectKey : TypedKey<Subject<Unit>>
     {

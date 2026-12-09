@@ -3,11 +3,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using R3;
 using Cysharp.Threading.Tasks;
-using AncientLoot.Infrastructure.Contexts;
-using AncientLoot.Infrastructure.Bootstraps;
+using JustUseMe.Infrastructure.Contexts;
+using JustUseMe.Infrastructure.Bootstraps;
 using DevKit.Utils;
 
-namespace AncientLoot.Infrastructure
+namespace JustUseMe.Infrastructure
 {
     public class SceneLoader
     {

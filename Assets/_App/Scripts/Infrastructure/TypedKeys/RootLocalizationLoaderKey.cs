@@ -1,7 +1,7 @@
-using AncientLoot.Shared.Keys;
+using JustUseMe.Shared.Keys;
 using DevKit.Localization;
 
-namespace AncientLoot.Infrastructure.TypedKeys
+namespace JustUseMe.Infrastructure.TypedKeys
 {
     public class RootLocalizationLoaderKey : TypedKey<ILocalizationLoader>
     {

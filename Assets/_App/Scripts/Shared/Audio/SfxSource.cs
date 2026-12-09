@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using R3;
 using UnityEngine;
 
-namespace AncientLoot.Shared
+namespace JustUseMe.Shared
 {
     [RequireComponent(typeof(AudioSource))]
     public class SfxSource : MonoBehaviour

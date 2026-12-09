@@ -1,6 +1,6 @@
 using DevKit.Saves;
 
-namespace AncientLoot.Data.GameState
+namespace JustUseMe.Data.GameState
 {
     public class GameStateV1 : SaveStateBase, IGameState
     {

@@ -1,4 +1,4 @@
-namespace AncientLoot.Data
+namespace JustUseMe.Data
 {
     [System.Serializable]
     public class ConfirmationSetup

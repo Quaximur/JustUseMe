@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 
-namespace AncientLoot.Shared.Utils
+namespace JustUseMe.Shared.Utils
 {
     public class WaitQueue
     {

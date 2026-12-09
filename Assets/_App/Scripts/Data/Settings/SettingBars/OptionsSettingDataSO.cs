@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AncientLoot.Data.Settings
+namespace JustUseMe.Data.Settings
 {
     [CreateAssetMenu(fileName = "OptionsSettingDataSO", 
         menuName = "Scriptable Objects/Settings/OptionsSettingDataSO")]

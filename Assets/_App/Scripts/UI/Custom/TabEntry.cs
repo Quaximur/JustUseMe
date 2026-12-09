@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace AncientLoot.UI.Custom
+namespace JustUseMe.UI.Custom
 {
     public class TabEntry
     {

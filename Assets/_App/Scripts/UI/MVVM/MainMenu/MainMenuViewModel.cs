@@ -1,11 +1,11 @@
 using DevKit.UI.MVVM;
 using DevKit.UI.MVVM.Bases;
 using DevKit.Utils;
-using AncientLoot.TypedKeys;
+using JustUseMe.TypedKeys;
 using R3;
 using UnityEngine;
 
-namespace AncientLoot.UI.MVVM
+namespace JustUseMe.UI.MVVM
 {
     public class MainMenuViewModel : ScreenViewModel
     {

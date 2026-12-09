@@ -1,4 +1,4 @@
-namespace AncientLoot.Shared
+namespace JustUseMe.Shared
 {
     public static class Constants
     {

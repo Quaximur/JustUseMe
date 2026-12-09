@@ -1,11 +1,11 @@
 using DevKit.UI.MVVM.Bases;
 using UnityEngine;
 using UnityEngine.UIElements;
-using AncientLoot.Shared;
+using JustUseMe.Shared;
 using Reflex.Attributes;
 using DevKit.Locator;
 
-namespace AncientLoot.UI.MVVM
+namespace JustUseMe.UI.MVVM
 {
     public class MainMenuView : AttachableToolkitScreen<MainMenuViewModel>
     {

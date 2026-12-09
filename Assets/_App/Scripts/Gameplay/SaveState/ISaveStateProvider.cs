@@ -1,7 +1,7 @@
-using AncientLoot.Data.GameState;
-using AncientLoot.Data.Settings;
+using JustUseMe.Data.GameState;
+using JustUseMe.Data.Settings;
 
-namespace AncientLoot.SaveState
+namespace JustUseMe.SaveState
 {
     public interface ISaveStateProvider
     {

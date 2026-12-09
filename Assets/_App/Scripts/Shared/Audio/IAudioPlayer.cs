@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AncientLoot.Shared
+namespace JustUseMe.Shared
 {
     public interface IAudioPlayer
     {

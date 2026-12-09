@@ -2,11 +2,11 @@ using System;
 using System.Globalization;
 using DevKit.Saves;
 using DevKit.Utils;
-using AncientLoot.Data.GameState;
-using AncientLoot.Data.Settings;
-using AncientLoot.SaveState;
+using JustUseMe.Data.GameState;
+using JustUseMe.Data.Settings;
+using JustUseMe.SaveState;
 
-namespace AncientLoot.Infrastructure.Saves
+namespace JustUseMe.Infrastructure.Saves
 {
     public class SaveStateService : ISaveStateLoader, ISaveStateProvider
     {

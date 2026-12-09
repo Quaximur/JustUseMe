@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 using DevKit.UI.MVVM.Bases;
 using DevKit.Utils;
-using AncientLoot.Data;
-using AncientLoot.Data.Settings;
-using AncientLoot.Shared;
-using AncientLoot.UI.Custom;
+using JustUseMe.Data;
+using JustUseMe.Data.Settings;
+using JustUseMe.Shared;
+using JustUseMe.UI.Custom;
 using R3;
 using UnityEngine;
 using UnityEngine.UIElements;
 using DevKit.Locator;
 
-namespace AncientLoot.UI.MVVM
+namespace JustUseMe.UI.MVVM
 {
     public class SettingsView : AttachableToolkitWindow<SettingsViewModel>
     {

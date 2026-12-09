@@ -3,15 +3,15 @@ using System.Linq;
 using DevKit.Locator;
 using DevKit.UITK;
 using DevKit.Utils;
-using AncientLoot.Data.Settings;
-using AncientLoot.Shared;
-using AncientLoot.UI.Custom;
+using JustUseMe.Data.Settings;
+using JustUseMe.Shared;
+using JustUseMe.UI.Custom;
 using R3;
 using UnityEngine;
 using UnityEngine.UIElements;
 using DevKit.Localization;
 
-namespace AncientLoot.UI.MVVM
+namespace JustUseMe.UI.MVVM
 {
     [Serializable]
     public class SettingControlFactory : IDisposable

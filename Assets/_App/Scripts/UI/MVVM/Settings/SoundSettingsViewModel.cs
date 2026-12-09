@@ -1,6 +1,6 @@
-using AncientLoot.Data.Settings;
+using JustUseMe.Data.Settings;
 
-namespace AncientLoot.UI.MVVM
+namespace JustUseMe.UI.MVVM
 {
     public class SoundSettingsViewModel : SettingsSectionViewModel
     {

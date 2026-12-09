@@ -1,6 +1,6 @@
 using R3;
 
-namespace AncientLoot.Data.Settings
+namespace JustUseMe.Data.Settings
 {
     public class SettingsModel : Model<ISettingsState>
     {
